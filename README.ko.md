@@ -6,7 +6,11 @@
 
 > 주제: *시키지 않아도 해야 할 일을 알아차리고, 다음에 필요한 것을 미리 준비할 수 있는가?*
 
-**데모 영상**
+## 데모 영상
+
+### 1. 제품 소개: 장 보는 사람에게 무엇을 해 주는지 (LangChain Deep Agents 버전)
+
+미리 챙긴 장바구니, 66가지 요청, 구매 패턴, 값이 바뀔 때만 말하는 지켜보기, 승인과 예산.
 
 **한국어 (2분 59초)**
 
@@ -15,6 +19,18 @@ https://github.com/user-attachments/assets/6bf6d40a-109f-4fbf-87de-5522fb5ae181
 **영어 (2분 19초)**
 
 https://github.com/user-attachments/assets/f6526333-b3d0-4b29-addf-43a086c6fbeb
+
+### 2. 오케스트레이션 상세: 안에서 어떻게 돌아가는지 (LangChain 없이 직접 만든 버전)
+
+에이전트 역할 13가지, 실행 방식 5가지, 실행 순서, 기억, 검증, 실행 제한을 그림으로 설명합니다(2분쯤부터).
+
+**한국어 (6분 23초)**
+
+https://github.com/user-attachments/assets/8e59f93b-ba9a-4613-930b-97ee259300a6
+
+**영어 (6분 3초)**
+
+https://github.com/user-attachments/assets/7e313c17-6dc7-4c31-a041-00fc8ccf1381
 
 **함께 보기:** [LangChain 없이 만든 HistoryCart](https://github.com/sihunwang-skala/grocery-agent-py), 직접 만든 오케스트레이터 버전 ([바로 써 보기](https://historycart-agent.onrender.com/))
 

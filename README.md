@@ -6,7 +6,11 @@ Submission for the **2026 LangChain Personal Agent Hackathon**, built on **LangC
 
 > Theme: *can the agent recognize what needs doing without being asked, and prepare the next useful step?*
 
-**Demo video**
+## Demo videos
+
+### 1. Product tour: what it does for the shopper (LangChain Deep Agents version)
+
+A prepared shopping list, 66 requests, purchase patterns, a quiet watch that speaks up on a price change, approval and budget.
 
 **English (2:19)**
 
@@ -15,6 +19,18 @@ https://github.com/user-attachments/assets/f6526333-b3d0-4b29-addf-43a086c6fbeb
 **Korean (2:59)**
 
 https://github.com/user-attachments/assets/6bf6d40a-109f-4fbf-87de-5522fb5ae181
+
+### 2. Orchestration in detail: how it works inside (our own orchestrator, without LangChain)
+
+13 agent roles, 5 ways of running a request, scheduling, memory, validation and execution limits, explained with diagrams from about 2:00.
+
+**English (6:03)**
+
+https://github.com/user-attachments/assets/7e313c17-6dc7-4c31-a041-00fc8ccf1381
+
+**Korean (6:23)**
+
+https://github.com/user-attachments/assets/8e59f93b-ba9a-4613-930b-97ee259300a6
 
 **Also see:** [HistoryCart without LangChain](https://github.com/sihunwang-skala/grocery-agent-py), our own orchestrator ([try it online](https://historycart-agent.onrender.com/))
 
