@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'submission'
+VIDEO, NARRATION, TAGLINE = 'demo.mp4', 'NARRATION.md', '장보기를 먼저 챙기는 AI Agent'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 TEAM = 'WangSihun'
 STYLE = """*{box-sizing:border-box}body{margin:0;font-family:'Apple SD Gothic Neo',sans-serif;color:#222}
@@ -227,7 +228,7 @@ def video(tmp):
             side = 'position:absolute;top:0;width:467px;height:676px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;word-break:keep-all'
             words = (f'<div style="{side};left:0">'
                      '<strong style="font-size:52px;color:#b33a7a;letter-spacing:-1px">HistoryCart</strong>'
-                     '<em style="font-style:normal;font-size:20px;color:#666;margin-top:8px">장보기를 먼저 챙기는 AI Agent</em></div>'
+                     '<em style="font-style:normal;font-size:20px;color:#666;margin-top:8px">' f'{TAGLINE}</em></div>'
                      f'<div style="{side};left:813px">'
                      f'<b style="font-size:36px;line-height:1.35">{topic.replace(", ", ",<br>")}</b></div>')
         html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div>{words}', 'utf8')
@@ -251,8 +252,8 @@ def video(tmp):
         parts.append(clip)
     listing = tmp / 'list.txt'
     listing.write_text(''.join(f"file '{p}'\n" for p in parts), 'utf8')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(listing), '-c', 'copy', str(OUT / 'demo.mp4')], check=True)
-    (ROOT / 'docs' / 'NARRATION.md').write_text('\n'.join(script) + '\n', 'utf8')
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(listing), '-c', 'copy', str(OUT / VIDEO)], check=True)
+    (ROOT / 'docs' / NARRATION).write_text('\n'.join(script) + '\n', 'utf8')
 
 
 def main():
