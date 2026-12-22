@@ -90,12 +90,12 @@ SCENES = [
     ('scroll_history.jpg', '구매 기록', '약 2년간의 데이터를 활용해 지난 구매를 반영합니다. 날짜별로 언제 무엇을 얼마에 샀는지 확인할 수 있습니다.'),
     ('full_detail.jpg', '그래프로 보는 구매 패턴', '상품을 누르면 마지막 구매일과 평균 구매 주기가 나옵니다. 작년 이맘때 산 날, 달마다 산 횟수를 올해와 작년으로 비교한 그래프, 가격 변화도 나옵니다.'),
     ('silent.jpg', '평소엔 조용히', '평소에는 상품 18개를 지켜보기만 합니다. 달라진 게 없으면 말을 걸지 않고, 꼭 살 것과 작년에 산 것은 표시해 둡니다.'),
-    ('approval.jpg', '값이 오르면 대안까지', '값이 오른 경우를 예로 들겠습니다. 왕만두가 11,232원에서 14,040원으로 오르면 먼저 알려 줍니다. 11,424원짜리 대체 상품을 찾아 바꿀지 묻고, 승인을 기다립니다.'),
+    ('approval.jpg', '값이 오르면 대안까지', '평소에 사던 제품의 가격이 오르면, 더 저렴한 대체품을 찾아 드립니다. 왕만두가 11,232원에서 14,040원으로 오르자 11,424원짜리 상품을 제안하고, 승인을 기다립니다.'),
     ('tools.jpg', '13개의 도구로 확인', '랭체인 딥 에이전트가 도구를 직접 골라, 구매 주기와 가격, 대체품을 차례로 확인한 기록입니다.'),
     ('recent.jpg', '이미 샀다면 기다립니다', '알리지 않는 예시도 있습니다. 스팸은 값이 올랐지만 엿새 전에 사셨습니다. 아직 필요 없다고 판단해 알리지 않습니다.'),
     ('budget.jpg', '예산까지 맞춥니다', '예산을 바꾸는 예시입니다. 6만 원에서 3만 원으로 줄이면, 수량을 줄이고 일부는 미뤄 다시 맞춥니다.'),
-    ('console_lab.jpg', '운영 콘솔', '운영 콘솔에서는 요청 처리 상태를 보고, 계절이나 가격 같은 상황을 바꿔 판단을 시험합니다.'),
-    ('bench.jpg', '필요 없는 추천은 하지 않게', '가상 가구 시험에서 불필요한 추천은 0퍼센트였습니다.'),
+    ('web_lab.jpg', '운영 콘솔', '운영 콘솔에서는 요청 처리 상태를 보고, 계절이나 가격 같은 상황을 바꿔 판단을 시험합니다.'),
+    ('web_bench.jpg', '필요 없는 추천은 하지 않게', '가상 가구 시험에서 불필요한 추천은 0퍼센트였습니다.'),
     ('console_numbers.jpg', '한눈에 보는 히스토리카트', '135가지 상황 시험을 모두 통과했고, 승인 전에 실행된 일은 없었습니다.'),
     ('done.jpg', '고민은 덜고, 결정만 하세요', '고민은 덜고, 결정만 하세요. 히스토리카트.'),
 ]
@@ -123,7 +123,7 @@ def pdf(tmp):
 
 
 # Every customer screen is shown in one phone. Each page is (screenshot, crop to 660 wide, may it scroll).
-WIDE, TALL = 330, 640
+WIDE, TALL, VIEW = 330, 640, 612
 TRIM = 'crop=iw-90:ih:45:0'
 CHAT = 'crop=606:1290:72:66'
 
@@ -132,30 +132,36 @@ def popup(n):
     return f'crop=iw/3-30:ih:{n}*iw/3:0'
 
 
+# 'fit' shows the whole picture; 'jump' and 'slow' scroll down to the bottom and wait there.
 PHONE = {
-    'chat.jpg': [('chat.jpg', CHAT, False), ('cart.jpg', CHAT, False), ('approval.jpg', TRIM, False), ('silent.jpg', TRIM, False), ('full_detail.jpg', 'null', False)],
-    'scroll_ideas.jpg': [('full_ideas.jpg', 'null', True)],
-    'full_run.jpg': [('full_run.jpg', 'null', True)],
-    **{f'console_feat{k}.jpg': [(f'console_feat{k}.jpg', popup(n), False) for n in range(3)] for k in (1, 2, 3)},
-    'scroll_products.jpg': [('full_products.jpg', 'null', True)],
-    'key_me.jpg': [('full_me.jpg', 'crop=660:ih-1185:0:1185', False)],
-    'scroll_history.jpg': [('full_history.jpg', 'crop=660:ih-720:0:720', True)],
-    'full_detail.jpg': [('full_detail.jpg', 'null', True)],
-    **{f'{name}.jpg': [(f'{name}.jpg', TRIM, True)] for name in ('silent', 'approval', 'recent', 'budget', 'done')},
-    'tools.jpg': [('tools.jpg', TRIM, False)],
+    'chat.jpg': [('chat.jpg', CHAT, 'fit'), ('cart.jpg', CHAT, 'fit'), ('approval.jpg', TRIM, 'fit'), ('silent.jpg', 'crop=iw-90:1200:45:0', 'fit'), ('full_detail.jpg', 'null', 'fit')],
+    'scroll_ideas.jpg': [('full_ideas.jpg', 'null', 'slow')],
+    'full_run.jpg': [('full_run.jpg', 'null', 'jump')],
+    **{f'console_feat{k}.jpg': [(f'console_feat{k}.jpg', popup(n), 'fit') for n in range(3)] for k in (1, 2, 3)},
+    'scroll_products.jpg': [('full_products.jpg', 'null', 'slow')],
+    'key_me.jpg': [('full_me.jpg', 'crop=660:1310:0:1190', 'fit')],
+    'scroll_history.jpg': [('full_history.jpg', 'crop=660:ih-720:0:720', 'slow')],
+    'full_detail.jpg': [('full_detail.jpg', 'null', 'jump')],
+    'silent.jpg': [('silent.jpg', 'crop=iw-90:1200:45:0', 'jump')],
+    'budget.jpg': [('budget.jpg', 'crop=iw-90:1430:45:0', 'jump')],
+    **{f'{name}.jpg': [(f'{name}.jpg', TRIM, 'jump')] for name in ('approval', 'recent', 'done')},
+    'tools.jpg': [('tools.jpg', TRIM, 'fit')],
 }
 
 
 def phone_clip(pages, frame, clip, length, tmp):
     each, inputs, graph = length / len(pages), [], []
-    for i, (name, trim, scrolls) in enumerate(pages):
+    for i, (name, trim, mode) in enumerate(pages):
         still = tmp / f'page{i}.png'
+        # White margins above and below keep every button clear of the rounded corners.
+        fit = f'scale={WIDE}:{VIEW}:force_original_aspect_ratio=decrease' if mode == 'fit' else f'scale={WIDE}:-2'
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(ROOT / 'docs' / 'screens' / name), '-vf',
-                        f"{trim},scale={WIDE}:-2,pad={WIDE}:'max(ih,{TALL})':0:'(oh-ih)/2':white,setsar=1", '-frames:v', '1', str(still)], check=True)
+                        f"{trim},{fit},pad={WIDE}:'max(ih,{VIEW})':'(ow-iw)/2':'(oh-ih)/2':white,setsar=1", '-frames:v', '1', str(still)], check=True)
         inputs += ['-loop', '1', '-framerate', '30', '-t', f'{each + 0.5:.2f}', '-i', str(still)]
-        # A slow glide, at most 100 pixels a second, after a moment at the top.
-        far = 100 * max(each - 2.2, 0) if scrolls else 0
-        graph.append(f"[{i}]crop={WIDE}:{TALL}:0:'min(ih-{TALL},{far:.0f})*clip((t-1.2)/{max(each - 2.2, 1):.2f},0,1)',format=yuv420p[p{i}]")
+        # Scroll at an even, ordinary speed and stop at the bottom. The feature list goes all the way down in its scene.
+        speed = f'max(300,(ih-{VIEW})/{max(each - 1.5, 1):.2f})' if name == 'full_ideas.jpg' else '300'
+        move = f"'min(ih-{VIEW},{speed}*max(t-0.6,0))'"
+        graph.append(f"[{i}]crop={WIDE}:{VIEW}:0:{move},pad={WIDE}:{TALL}:0:{(TALL - VIEW) // 2}:white,format=yuv420p[p{i}]")
     last = 'p0'
     for i in range(1, len(pages)):
         graph.append(f'[{last}][p{i}]xfade=transition=slideleft:duration=0.4:offset={i * each:.2f}[x{i}]')
@@ -178,9 +184,15 @@ def video(tmp):
         css = STYLE + 'body{width:1280px;height:720px;background:#f8f8f6;margin:0;overflow:hidden}.s{width:1280px;height:660px;display:flex;align-items:center;justify-content:center}.s img{width:1260px;height:650px;object-fit:contain}.t{height:60px;display:flex;align-items:center;justify-content:center;gap:14px}b{font-size:24px;color:#b33a7a}span{font-size:20px;color:#555}'
         html, png, voice, clip = tmp / f'{n}.html', tmp / f'{n}.png', tmp / f'{n}.aiff', tmp / f'{n}.mp4'
         shown = f'<img src="{view.as_uri()}">'
+        if shot.startswith('web_'):  # the admin page as it looks in a browser window
+            shown = ('<div style="width:1180px;border:1px solid #d5d5d5;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 8px 30px #0002">'
+                     '<div style="height:38px;background:#ececec;display:flex;align-items:center;gap:8px;padding:0 14px">'
+                     + ''.join(f'<i style="width:12px;height:12px;border-radius:6px;background:{c}"></i>' for c in ('#ff5f57', '#febc2e', '#28c840'))
+                     + '<span style="margin-left:14px;background:#fff;border-radius:8px;padding:3px 16px;font-size:14px;color:#555">HistoryCart /admin</span></div>'
+                     f'<img src="{view.as_uri()}" style="display:block;width:100%;height:auto;max-height:600px;object-fit:cover;object-position:top"></div>')
         if shot in PHONE:
             shown = '<div style="width:346px;height:656px;border:8px solid #222;border-radius:38px;background:#fff"></div>'
-        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div><div class="t"><b>{title}</b><span>{KEYWORDS.get(shot, "")}</span></div>', 'utf8')
+        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div><div class="t"><b>{title}</b></div>', 'utf8')
         chrome(['--window-size=1280,720', f'--screenshot={png}', html.as_uri()])
         # The system voice is used only to measure how long the sentence takes to read.
         subprocess.run(['say', '-v', 'Yuna', '-r', '180', '-o', str(voice), text], check=True)
