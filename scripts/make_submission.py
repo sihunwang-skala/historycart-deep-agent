@@ -3,6 +3,8 @@
     python -m scripts.make_submission            needs Google Chrome, ffmpeg and macOS `say`
 """
 import re
+import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -146,6 +148,8 @@ def video(tmp):
         # The system voice is used only to measure how long the sentence takes to read.
         subprocess.run(['say', '-v', 'Yuna', '-r', '180', '-o', str(voice), text], check=True)
         length = seconds(voice) + 0.6 + HOLD.get(shot, 0)
+        if os.environ.get('SCENE_SECONDS'):  # lengths measured from a recorded voice-over
+            length = json.loads(Path(os.environ['SCENE_SECONDS']).read_text())[n]
         move = f"[1]crop=560:'min(ih,650)':0:'(ih-oh)*clip((t-1.5)/{max(length - 3, 1):.2f},0,1)'[m];[0][m]overlay=360:5" if phone else '[0]null'
         inputs = ['-loop', '1', '-framerate', '30', '-i', str(png)] + (['-loop', '1', '-framerate', '30', '-i', str(view)] if phone else [])
         subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', move, '-t', f'{length:.2f}', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(clip)], check=True)
