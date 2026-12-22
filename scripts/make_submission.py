@@ -80,24 +80,24 @@ def pages():
 
 
 SCENES = [
-    ('chat.jpg', '장보기, 매번 처음부터 하지 않도록', '장 볼 때마다 뭘 사야 할지 다시 떠올리시나요? 히스토리카트가 구매 이력을 기억하고 다음 장보기를 먼저 준비합니다.'),
-    ('scroll_ideas.jpg', '66가지 장보기 기능', '기능은 66가지입니다. 장보기 챙기기와 절약, 가격 확인, 구매 기록, 가족 식단과 영양까지 말 한마디면 됩니다.'),
-    ('full_run.jpg', '하나 실행해 보면', '이번 주 장보기를 부탁해 보면, 살 때가 된 상품을 골라 예산 60,000원 안에서 장을 봅니다.'),
-    ('console_feat1.jpg', '챙기고 준비하기', '왼쪽부터 곧 떨어질 것을 알려 주고, 작년 이맘때 산 계절 상품을 챙기고, 손님 오는 주도 준비합니다.'),
-    ('console_feat2.jpg', '생활에 맞추기', '장보기를 캘린더에 넣고, 영양 정보를 확인하고, 식비를 줄이는 방법도 골라 줍니다.'),
-    ('console_feat3.jpg', '가격과 식단', '더 싼 상품을 찾아 주고, 입맛이 다른 가족의 식단을 맞추고, 값이 부담될 땐 다른 상품을 권합니다.'),
-    ('scroll_products.jpg', '전체 상품', '전체 상품은 2,467개입니다. 나에게 맞는 순서로 정렬되고, 언제 샀는지와 곧 떨어지는지가 함께 보입니다.'),
-    ('key_me.jpg', '사용자 정보 12가지 반영', '사용자 정보 12가지를 반영합니다. 가족 인원, 꼭 사는 상품, 안 사는 브랜드, 용량과 가격 취향, 드셔 본 평가까지 기억합니다.'),
-    ('scroll_history.jpg', '구매 기록', '약 2년간의 데이터를 활용해 지난 구매를 반영합니다. 날짜별로 언제 무엇을 얼마에 샀는지 확인할 수 있습니다.'),
-    ('full_detail.jpg', '그래프로 보는 구매 패턴', '상품을 누르면 마지막 구매일과 평균 구매 주기가 나옵니다. 작년 이맘때 산 날, 달마다 산 횟수를 올해와 작년으로 비교한 그래프, 가격 변화도 나옵니다.'),
-    ('silent.jpg', '평소엔 조용히', '예를 들어, 이 데모에서는 상품 18개를 지켜보고 있습니다. 달라진 게 없으면 말을 걸지 않고, 꼭 살 것과 작년에 산 것은 표시해 둡니다.'),
-    ('approval.jpg', '값이 오르면 대안까지', '평소에 사던 제품의 가격이 오르면, 더 저렴한 대체품을 찾아 드립니다. 예를 들어 왕만두가 11,232원에서 14,040원으로 오르면, 11,424원짜리 상품을 제안하고 승인을 기다립니다.'),
-    ('recent.jpg', '이미 샀다면 기다립니다', '알리지 않는 경우도 있습니다. 예를 들어 스팸 값이 올랐더라도, 마침 엿새 전에 사 두셨다면 아직은 필요 없으시겠죠. 그럴 땐 굳이 알리지 않습니다.'),
-    ('budget.jpg', '예산까지 맞춥니다', '예산을 바꾸는 예시입니다. 6만 원에서 3만 원으로 줄이면, 수량을 줄이고 일부는 미뤄 다시 맞춥니다.'),
-    ('web_lab.jpg', '운영 콘솔', '운영 콘솔에서는 실행 기록과 사용자, 데이터를 확인하고, 상황을 바꿔 판단을 시험해 볼 수 있습니다.'),
-    ('web_bench.jpg', '필요 없는 추천은 하지 않게', '성능 시험을 예로 들면, 가상 가구의 구매 기록으로 시험했을 때 필요 없는 추천은 0퍼센트였습니다.'),
-    ('console_numbers.jpg', '한눈에 보는 히스토리카트', '또 135가지 상황을 만들어 시험해 모두 통과했고, 승인하기 전에는 아무것도 실행하지 않았습니다.'),
-    ('done.jpg', '고민은 덜고, 결정만 하세요', '고민은 덜고, 결정만 하세요. 히스토리카트.'),
+    ('chat.jpg', '장보기, 매번 처음부터 하지 않도록', '장 보러 갈 때마다, 뭘 사야 하는지 다시 떠올리게 되시죠? 히스토리카트가 구매 이력을 기억해 두었다가, 다음 장보기를 먼저 챙겨 드립니다.'),
+    ('scroll_ideas.jpg', '66가지 장보기 기능', '할 수 있는 일은 예순여섯 가지예요. 장보기 챙기기부터 절약, 가격 확인, 구매 기록, 가족 식단과 영양까지, 말 한마디면 됩니다.'),
+    ('full_run.jpg', '하나 실행해 보면', '예를 들어 "이번 주 장보기 준비해 줘" 하고 말하면, 살 때가 된 상품을 골라서 예산 60,000원 안에서 장바구니를 채워 드려요.'),
+    ('console_feat1.jpg', '챙기고 준비하기', '이런 것도 됩니다. 곧 떨어질 것을 미리 알려 드리고, 작년 이맘때 사셨던 계절 상품을 챙기고, 손님 오시는 주도 함께 준비해요.'),
+    ('console_feat2.jpg', '생활에 맞추기', '장보기 날짜를 캘린더에 넣거나, 영양 정보를 확인하거나, 식비를 줄일 방법을 골라 드릴 수도 있고요.'),
+    ('console_feat3.jpg', '가격과 식단', '더 싼 상품을 찾아 드리고, 입맛이 다른 가족의 식단을 맞추고, 값이 부담스러울 때는 다른 상품을 권해 드립니다.'),
+    ('scroll_products.jpg', '전체 상품', '전체 상품은 2,467개인데요, 나에게 맞는 순서로 보여 드리고, 언제 샀는지와 곧 떨어지는지도 한눈에 보입니다.'),
+    ('key_me.jpg', '사용자 정보 12가지 반영', '사용자 정보 12가지를 반영합니다. 가족 인원, 꼭 사는 상품, 안 사는 브랜드, 용량과 가격 취향, 드셔 본 평가까지 기억해 둬요.'),
+    ('scroll_history.jpg', '구매 기록', '약 2년간의 데이터를 활용해서 지난 구매를 반영합니다. 언제, 무엇을, 얼마에 샀는지 날짜별로 확인하실 수 있어요.'),
+    ('full_detail.jpg', '그래프로 보는 구매 패턴', '상품을 누르면 구매 패턴이 보입니다. 예를 들어 이 덮밥은 열흘에 한 번씩 사셨다는 걸 알 수 있고, 올해와 작년을 비교한 그래프와 가격 변화도 함께 나와요.'),
+    ('silent.jpg', '평소엔 조용히', '예를 들어 이 화면에서는 상품 18개를 지켜보고 있는데요, 달라진 게 없으면 굳이 말을 걸지 않습니다. 꼭 살 것과 작년에 산 것만 표시해 두죠.'),
+    ('approval.jpg', '값이 오르면 대안까지', '평소에 사던 제품의 가격이 오르면, 더 저렴한 대체품을 찾아 드립니다. 예를 들어 왕만두가 11,232원에서 14,040원으로 올랐다면, 11,424원짜리 상품을 보여 드리고 승인하실 때까지 기다려요.'),
+    ('recent.jpg', '이미 샀다면 기다립니다', '알리지 않는 경우도 있어요. 예를 들어 스팸 값이 올랐더라도, 마침 엿새 전에 사 두셨다면 아직은 필요 없으시겠죠. 그럴 땐 조용히 넘어갑니다.'),
+    ('budget.jpg', '예산까지 맞춥니다', '예를 들어 예산을 6만 원에서 3만 원으로 줄이면, 수량을 줄이고 일부는 다음으로 미뤄서 다시 맞춰 드려요.'),
+    ('web_lab.jpg', '운영 콘솔', '운영 콘솔에서는 실행 기록과 사용자, 데이터를 확인하고, 상황을 바꿔 가며 판단을 시험해 볼 수 있습니다.'),
+    ('web_bench.jpg', '필요 없는 추천은 하지 않게', '성능도 확인했는데요, 예를 들어 가상 가구의 구매 기록으로 시험했을 때, 필요 없는 추천은 0퍼센트였습니다.'),
+    ('console_numbers.jpg', '한눈에 보는 히스토리카트', '또 135가지 상황을 만들어 시험해 모두 통과했고, 승인하시기 전에는 아무것도 실행하지 않았어요.'),
+    ('done.jpg', '고민은 덜고, 결정만 하세요', '고민은 덜고, 결정만 하세요. 히스토리카트였습니다.'),
 ]
 
 
@@ -149,7 +149,7 @@ PHONE = {
     'scroll_products.jpg': [('full_products.jpg', 'null', 'slow')],
     'key_me.jpg': [('full_me.jpg', 'crop=660:1310:0:1190', 'fit')],
     'scroll_history.jpg': [('full_history.jpg', 'crop=660:ih-720:0:720', 'slow')],
-    'full_detail.jpg': [('full_detail.jpg', 'null', 'jump')],
+    'full_detail.jpg': [('full_graph_long.jpg', 'null', 'jump')],
     'silent.jpg': [('silent.jpg', 'crop=iw-90:1200:45:0', 'jump')],
     'budget.jpg': [('budget.jpg', 'crop=iw-90:1430:45:0', 'jump')],
     **{f'{name}.jpg': [(f'{name}.jpg', TRIM, 'jump')] for name in ('approval', 'recent', 'done')},
@@ -172,7 +172,9 @@ def phone_clip(pages, frame, clip, length, tmp):
         # Scroll at an even, ordinary speed and stop at the bottom. The feature list goes all the way down in its scene.
         speed = f'max(300,(ih-{VIEW})/{max(each - 1.5, 1):.2f})' if name == 'full_ideas.jpg' else '300'
         seconds_moving = 99 if name == 'full_ideas.jpg' else 5  # a long list moves for five seconds, then rests
-        move = f"'min(ih-{VIEW},{speed}*min(max(t-0.6,0),{seconds_moving}))'"
+        if name == 'full_graph_long.jpg':  # read the graph first, then drift down to the price and the records
+            speed, seconds_moving = '90', 9
+        move = f"'min(ih-{VIEW},{speed}*min(max(t-{2.5 if name == 'full_graph_long.jpg' else 0.6},0),{seconds_moving}))'"
         graph.append(f"[{i}]crop={WIDE}:{VIEW}:0:{move},pad={WIDE}:{TALL}:0:{(TALL - VIEW) // 2}:white,format=yuv420p[p{i}]")
     last = 'p0'
     for i in range(1, len(pages)):
@@ -219,9 +221,16 @@ def video(tmp):
                      f'<img src="{view.as_uri()}" style="display:block;width:100%;height:auto;max-height:600px;object-fit:cover;object-position:top"></div>')
         if shot in PHONE:
             shown = '<div style="width:346px;height:656px;border:8px solid #222;border-radius:38px;background:#fff"></div>'
-        if shot == 'done.jpg':
-            css += 'b{font-size:36px}'
-        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div><div class="t"><b>{TOPICS.get(shot, title)}</b></div>', 'utf8')
+        topic = TOPICS.get(shot, title)
+        words = f'<div class="t"><b>{topic}</b></div>'
+        if shot in PHONE:  # the sides of the phone carry the name and what this screen is
+            side = 'position:absolute;top:0;width:430px;height:676px;display:flex;flex-direction:column;justify-content:center;word-break:keep-all'
+            words = (f'<div style="{side};left:20px;align-items:flex-end;text-align:right">'
+                     '<strong style="font-size:52px;color:#b33a7a;letter-spacing:-1px">HistoryCart</strong>'
+                     '<em style="font-style:normal;font-size:20px;color:#666;margin-top:8px">장보기를 먼저 챙기는 AI</em></div>'
+                     f'<div style="{side};left:850px;width:400px;align-items:flex-start">'
+                     f'<b style="font-size:36px;line-height:1.35">{topic.replace(", ", ",<br>")}</b></div>')
+        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div>{words}', 'utf8')
         chrome(['--window-size=1280,720', f'--screenshot={png}', html.as_uri()])
         # The system voice is used only to measure how long the sentence takes to read.
         subprocess.run(['say', '-v', 'Yuna', '-r', '180', '-o', str(voice), text], check=True)
