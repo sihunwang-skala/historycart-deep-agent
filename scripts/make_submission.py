@@ -77,33 +77,33 @@ def pages():
 
 
 SCENES = [
-    ('chat.jpg', '장보기, 매번 처음부터 하지 않도록', '장 볼 때마다 뭘 사야 할지 다시 떠올리시나요? 히스토리카트가 구매 이력을 기억하고 먼저 준비합니다.'),
-    ('full_ideas.jpg', '66가지 장보기 기능', '장보기 챙기기부터 절약, 가격, 가족 식단, 영양까지 66가지 기능이 있습니다.'),
-    ('full_run.jpg', '하나 실행해 보면', '이번 주 장보기를 부탁하면, 살 때가 된 상품을 골라 예산 안에서 목록을 만듭니다.'),
-    ('console_feat1.jpg', '챙기고 준비하기', '곧 떨어질 것, 계절 상품, 손님 오는 주까지 챙깁니다.'),
-    ('console_feat2.jpg', '생활에 맞추기', '캘린더에 넣고, 영양을 확인하고, 식비를 줄입니다.'),
-    ('console_feat3.jpg', '가격과 식단', '더 싼 상품을 찾고, 가족 입맛에 맞춘 식단도 짭니다.'),
-    ('full_products.jpg', '전체 상품', '상품 2,467개를 나에게 맞는 순서로 보여 줍니다.'),
-    ('full_me.jpg', '내 계정', '내 지출과 자주 산 상품, 꼭 사는 상품과 안 사는 브랜드까지 한곳에서 봅니다.'),
-    ('full_history.jpg', '구매 기록', '2년 가까운 구매 기록을 날짜별, 상품별로 기억합니다.'),
-    ('full_detail.jpg', '그래프로 보는 구매 패턴', '작년 이맘때 산 날, 달마다 산 횟수, 가격 변화를 그래프로 확인합니다.'),
-    ('silent.jpg', '평소엔 조용히', '달라진 것이 없으면 말을 걸지 않습니다. 꼭 살 것과 작년 이맘때 산 것은 표시해 지켜봅니다.'),
-    ('approval.jpg', '값이 오르면 대안까지', '왕만두가 11,232원에서 14,040원으로 오르자, 11,424원짜리 대체 상품을 찾아 바꿀지 물어봅니다.'),
-    ('tools.jpg', '13개의 도구로 확인', '랭체인 딥 에이전트가 도구를 골라 근거를 직접 확인합니다.'),
+    ('chat.jpg', '장보기, 매번 처음부터 하지 않도록', '장 볼 때마다 뭘 사야 할지 다시 떠올리시나요? 히스토리카트가 구매 이력을 기억하고 다음 장보기를 먼저 준비합니다.'),
+    ('full_ideas.jpg', '66가지 장보기 기능', '기능은 66가지입니다. 장보기 챙기기, 상품 담고 빼기, 예산 안에서 장보기, 더 싼 상품 찾기, 지출 확인, 지난 기록 조회, 가족 식단과 영양 비교까지 말 한마디면 됩니다.'),
+    ('full_run.jpg', '하나 실행해 보면', '이번 주 장보기를 부탁해 보면, 살 때가 된 상품을 골라 52,121원 목록을 만들고 예산 안인지 알려 줍니다.'),
+    ('console_feat1.jpg', '챙기고 준비하기', '왼쪽부터 곧 떨어질 것을 알려 주고, 작년 이맘때 산 계절 상품을 챙기고, 손님 오는 주도 준비합니다.'),
+    ('console_feat2.jpg', '생활에 맞추기', '장보기를 캘린더에 넣고, 영양 정보를 확인하고, 식비를 줄이는 방법도 골라 줍니다.'),
+    ('console_feat3.jpg', '가격과 식단', '더 싼 상품을 찾아 주고, 입맛이 다른 가족의 식단을 맞추고, 값이 부담될 땐 다른 상품을 권합니다.'),
+    ('full_products.jpg', '전체 상품', '전체 상품은 2,467개입니다. 나에게 맞는 순서로 정렬되고, 언제 샀는지와 곧 떨어지는지가 함께 보입니다.'),
+    ('full_me.jpg', '내 계정', '내 정보에는 최근 30일 지출과 자주 산 상품이 있습니다. 꼭 사는 상품, 안 사는 브랜드처럼 내가 정한 기준도 모아 두고, 구매 기록에서 알게 된 점도 정리됩니다.'),
+    ('full_history.jpg', '구매 기록', '구매 기록은 거의 2년 치입니다. 장을 본 날이 519일, 상품 18종이고, 언제 무엇을 얼마에 샀는지 보입니다.'),
+    ('full_detail.jpg', '그래프로 보는 구매 패턴', '상품을 누르면 마지막 구매일과 평균 구매 주기가 나옵니다. 작년 이맘때 산 날, 달마다 산 횟수를 올해와 작년으로 비교한 그래프, 가격 변화도 나옵니다.'),
+    ('silent.jpg', '평소엔 조용히', '평소에는 상품 18개를 지켜보기만 합니다. 달라진 게 없으면 말을 걸지 않고, 꼭 살 것과 작년에 산 것은 표시해 둡니다.'),
+    ('approval.jpg', '값이 오르면 대안까지', '왕만두가 11,232원에서 14,040원으로 오르면 먼저 알려 줍니다. 11,424원짜리 대체 상품을 찾아 바꿀지 묻고, 승인을 기다립니다.'),
+    ('tools.jpg', '13개의 도구로 확인', '랭체인 딥 에이전트가 도구를 직접 골라, 구매 주기와 가격, 대체품을 차례로 확인한 기록입니다.'),
     ('recent.jpg', '이미 샀다면 기다립니다', '스팸 값도 올랐지만 엿새 전에 사셨죠. 아직 필요 없으니 알리지 않습니다.'),
-    ('budget.jpg', '예산까지 맞춥니다', '예산을 3만 원으로 줄이면 수량을 줄이고 일부는 미룹니다.'),
-    ('rejected.jpg', '결정은 사용자가', '거절한 대체품은 값이 더 오르기 전까지 다시 꺼내지 않습니다.'),
-    ('console_overview.jpg', '운영 콘솔', '운영 콘솔에서 요청과 처리 상태를 살펴봅니다.'),
+    ('budget.jpg', '예산까지 맞춥니다', '예산을 6만 원에서 3만 원으로 줄이면, 수량을 줄이고 일부는 미뤄 다시 맞춥니다.'),
+    ('rejected.jpg', '결정은 사용자가', '거절하면 실행되지 않고, 그 대체품은 값이 더 오르기 전까지 다시 꺼내지 않습니다.'),
+    ('console_overview.jpg', '운영 콘솔', '운영 콘솔에서는 들어온 요청과 처리 상태를 봅니다.'),
     ('console_lab.jpg', '상황을 바꿔 시험', '계절, 가격 전망, 품질 문제 같은 상황을 골라 판단을 시험합니다.'),
-    ('console_data.jpg', '데이터', '공공 가격 조사 27만여 건과 구매 이력을 바탕으로 합니다.'),
+    ('console_data.jpg', '데이터', '상품과 공공 가격 조사, 구매 이력 데이터를 바탕으로 합니다.'),
     ('bench.jpg', '필요 없는 추천은 하지 않게', '가상 가구 시험에서 불필요한 추천은 0퍼센트였습니다.'),
     ('console_numbers.jpg', '한눈에 보는 히스토리카트', '135가지 상황 시험을 모두 통과했고, 승인 전에 실행된 일은 없었습니다.'),
-    ('done.jpg', '고민은 덜고, 결정만 하세요', '승인만 누르면 장바구니가 준비됩니다. 주문과 결제는 여러분이 결정합니다.'),
+    ('done.jpg', '고민은 덜고, 결정만 하세요', '고민은 덜고, 결정만 하세요. 히스토리카트.'),
 ]
 
 
 # Extra seconds on screens that need time to be read or scrolled.
-HOLD = {'full_ideas.jpg': 10, 'full_run.jpg': 3, 'full_products.jpg': 3, 'full_me.jpg': 4, 'full_history.jpg': 2, 'full_detail.jpg': 3, 'approval.jpg': 3, 'console_feat1.jpg': 2, 'console_feat2.jpg': 2, 'console_feat3.jpg': 2}
+HOLD: dict[str, float] = {}
 KEYWORDS = {'console_feat1.jpg': '떨어질 것 · 계절 상품 · 손님 준비 (예시 답)', 'console_feat2.jpg': '캘린더 · 영양 정보 · 식비 줄이기 (예시 답)', 'console_feat3.jpg': '더 싼 상품 · 가족 식단 · 오른 값 대안 (예시 답)', 'chat.jpg': '구매 이력으로 먼저 준비', 'full_ideas.jpg': '66가지 기능', 'full_run.jpg': '이번 주 장보기 챙기기', 'full_products.jpg': '상품 2,467개', 'full_me.jpg': '내 정보와 내가 정한 기준', 'full_history.jpg': '구매 기록', 'full_detail.jpg': '작년 비교 그래프', 'silent.jpg': '지켜보는 상품', 'approval.jpg': '11,232원 → 14,040원 · 대안 11,424원', 'tools.jpg': '딥 에이전트 도구 호출', 'recent.jpg': '6일 전 구매 → 알리지 않음', 'budget.jpg': '6만 원 → 3만 원', 'rejected.jpg': '거절 · 중복 알림 없음', 'console_overview.jpg': '요청과 처리 상태', 'console_lab.jpg': '상황별 판단 시험', 'console_data.jpg': '가격 조사 27만여 건', 'bench.jpg': '불필요 추천 0% · 정밀도 65.6%', 'console_numbers.jpg': '135/135 통과', 'done.jpg': '결정은 사용자가'}
 
 
@@ -131,19 +131,21 @@ def video(tmp):
         src, view = ROOT / 'docs' / 'screens' / shot, tmp / f'{n}-view.png'
         size = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', str(src)], capture_output=True, text=True, check=True).stdout
         w, h = map(int, size.strip().split(','))
-        phone = h > w * 1.5
+        phone = h > w * 1.5 and shot != 'chat.jpg'  # the opening shows the whole phone, still
         trim = 'crop=606:1290:72:66' if shot in ('chat.jpg', 'history.jpg', 'cart.jpg', 'ideas.jpg') else 'crop=iw-90:ih:45:0'
         # One phone screen, shown wide and scrolled from top to bottom.
-        graph = (f'[0]scale=560:-2' if shot.startswith('full_') else f'[0]{trim},scale=560:-2') if phone else '[0]null'
+        graph = (f'[0]scale=560:-2' if shot.startswith('full_') else f'[0]{trim},scale=560:-2') if phone else '[0]crop=606:1290:72:66' if shot == 'chat.jpg' else '[0]null'
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(src), '-filter_complex', graph, '-frames:v', '1', str(view)], check=True)
         css = STYLE + 'body{width:1280px;height:720px;background:#f8f8f6;margin:0;overflow:hidden}.s{width:1280px;height:660px;display:flex;align-items:center;justify-content:center}.s img{width:1260px;height:650px;object-fit:contain}.t{height:60px;display:flex;align-items:center;justify-content:center;gap:14px}b{font-size:24px;color:#b33a7a}span{font-size:20px;color:#555}'
         html, png, voice, clip = tmp / f'{n}.html', tmp / f'{n}.png', tmp / f'{n}.aiff', tmp / f'{n}.mp4'
         shown = '' if phone else f'<img src="{view.as_uri()}">'
+        if shot == 'chat.jpg':
+            shown = f'<img src="{view.as_uri()}" style="width:auto;height:560px;border:12px solid #222;border-radius:40px;background:#fff">'
         html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div><div class="t"><b>{title}</b><span>{KEYWORDS.get(shot, "")}</span></div>', 'utf8')
         chrome(['--window-size=1280,720', f'--screenshot={png}', html.as_uri()])
         # The system voice is used only to measure how long the sentence takes to read.
         subprocess.run(['say', '-v', 'Yuna', '-r', '180', '-o', str(voice), text], check=True)
-        length = seconds(voice) + 1.2 + HOLD.get(shot, 0)
+        length = seconds(voice) + 0.6 + HOLD.get(shot, 0)
         move = f"[1]crop=560:'min(ih,650)':0:'(ih-oh)*clip((t-1.5)/{max(length - 3, 1):.2f},0,1)'[m];[0][m]overlay=360:5" if phone else '[0]null'
         inputs = ['-loop', '1', '-framerate', '30', '-i', str(png)] + (['-loop', '1', '-framerate', '30', '-i', str(view)] if phone else [])
         subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', move, '-t', f'{length:.2f}', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(clip)], check=True)
