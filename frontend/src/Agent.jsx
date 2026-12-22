@@ -48,7 +48,47 @@ function Proposal({ action, run }) {
   );
 }
 
+function Card({ r, decide }) {
+  return (
+    <article>
+      <header><b>{EVENT[r.event.event_type]}</b><span className="agent-badge">{r.action ? ACTION[r.action.status] : STATUS[r.status]}</span></header>
+      {r.event.product_id && <p className="agent-sub">{r.event.productName ?? r.event.product_id} {changed(r.event)}</p>}
+      {!r.event.product_id && changed(r.event) && <p className="agent-sub">{changed(r.event)}</p>}
+      <p>{r.summary}</p>
+      {r.reasons.length > 0 && <ul className="agent-reasons">{r.reasons.map((x) => <li key={x}>{x}</li>)}</ul>}
+      {r.action && <Proposal key={r.action.hash} action={r.action} run={decide} />}
+      {r.toolCalls.length > 0 && (
+        <details>
+          <summary>어떻게 확인했는지 (도구 {r.toolCalls.length}번, {(r.latencyMs / 1000).toFixed(1)}초)</summary>
+          <ol>{r.toolCalls.map((c, i) => <li key={i}>{c.tool} <small>{c.status}</small></li>)}</ol>
+          <pre>{JSON.stringify(r.evidence, null, 1)}</pre>
+          {r.traceId && <small>LangSmith trace {r.traceId}</small>}
+        </details>
+      )}
+    </article>
+  );
+}
+
+function Item({ p }) {
+  const rate = p.previous ? Math.round(((p.price - p.previous) / p.previous) * 100) : 0;
+  const when = p.lapsed ? '한동안 안 사심' : p.due ? '살 때가 됐어요' : p.daysLeft == null ? '주기 확인 중' : `${Math.max(p.daysLeft, 1)}일 뒤 필요`;
+  return (
+    <li className="shelf-item">
+      {p.imageUrl ? <img src={p.imageUrl} alt="" loading="lazy" /> : <span className="shelf-blank" />}
+      <div>
+        <b>{p.name}</b>
+        <small className={p.due && !p.lapsed ? 'due' : ''}>{when}{p.interval ? ` · ${Math.round(p.interval)}일마다` : ''}</small>
+      </div>
+      <div className="shelf-price">
+        <b>{won(p.price)}</b>
+        {!p.available ? <span className="up">품절</span> : p.previous ? <span className={rate > 0 ? 'up' : 'down'}>{rate > 0 ? '▲' : '▼'} {Math.abs(rate)}%</span> : <span>변화 없음</span>}
+      </div>
+    </li>
+  );
+}
+
 export default function Agent() {
+  const [all, setAll] = useState(false);
   const [data, setData] = useState(null);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
@@ -70,7 +110,7 @@ export default function Agent() {
       const res = await postJson('/api/agent/watch', { sessionId, userId, ...body });
       const out = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(out.error ?? '확인하지 못했어요.');
-      setSeen(out.baseline ? `처음 확인: ${out.looked}개 상품을 장부에 적었고 아무 말도 하지 않아요.` : out.silent ? `${out.looked}개 상품을 확인했고 새 정보가 없어 조용히 있어요.` : `${out.changes}건이 바뀌었어요.`);
+      setSeen(out.baseline ? `${out.looked}개 상품을 지켜보기 시작했어요. 바뀌면 알려 드릴게요.` : out.silent ? `${out.looked}개 상품을 봤는데 달라진 것이 없어요.` : `${out.changes}건이 바뀌었어요.`);
     } catch (e) { setError(e.message); }
     await load(); setBusy('');
   }
@@ -87,44 +127,45 @@ export default function Agent() {
   const decide = (action, decision, body = {}) => send(decision, `/api/agent/actions/${action.id}/${decision}`, body);
 
   if (!data) return <main className="agent-page">{error || '불러오는 중…'}</main>;
+  const open = data.executions.filter((r) => r.action && ['PENDING', 'EDITED'].includes(r.action.status));
+  const answered = data.executions.filter((r) => !open.includes(r) && r.notify !== 'silent');
+  const quiet = data.executions.filter((r) => !open.includes(r) && r.notify === 'silent');
+  const due = data.shelf.filter((p) => p.due && !p.lapsed).length;
+  const moved = data.shelf.filter((p) => p.previous).length;
   return (
     <main className="agent-page">
-      <h1>HistoryCart Agent</h1>
-      <p>새로 바뀐 것이 있을 때만 말을 걸고, 다음에 할 일을 준비해 둡니다. 결정은 직접 하세요.</p>
-      <p><small>데모 계정 {userId} · {data.status.model}{data.status.ready ? '' : ' · 모델 키 없음'} · LangSmith {data.status.tracing ? '켜짐' : '꺼짐'} · <a href={`/?user=${userId}`}>대화로</a></small></p>
-      <h2>지금 확인</h2>
-      <div className="agent-buttons">
-        <button disabled={!!busy} onClick={() => check({})}>변화 확인</button>
-        <button disabled={!!busy} onClick={() => check({ simulate: 'price_rise' })}>값이 오른 상태로 확인</button>
-      </div>
-      {seen && <p role="status">{seen}</p>}
-      <div className="agent-buttons"><button disabled={!!busy} onClick={brief}>묶음 브리핑 만들기</button></div>
-      <h2>사건 재생</h2>
-      <div className="agent-buttons">
-        {data.scenarios.map((s) => <button key={s.id} disabled={!!busy} onClick={() => send(s.id, '/api/agent/replay', { scenario: s.id })}>{s.title}</button>)}
-        <button disabled={!!busy} onClick={() => send('reset', '/api/agent/reset', {})}>데모 초기화</button>
-      </div>
-      {busy && <p role="status">분석 중…</p>}
-      {error && <p role="alert">{error}</p>}
-      <h2>에이전트가 한 일</h2>
-      {data.executions.length === 0 && <p>아직 없어요. 위에서 확인하거나 사건을 보내 보세요.</p>}
-      {data.executions.map((r) => (
-        <article key={r.executionId}>
-          <header><b>{EVENT[r.event.event_type]}</b> <span className="agent-badge">{r.action ? ACTION[r.action.status] : STATUS[r.status]}</span><span className="agent-badge">{NOTIFY[r.notify]}</span></header>
-          <p><small>{r.event.product_id ? (r.event.productName ?? r.items[0]?.name ?? r.evidence.find((e) => e.source === 'current_price')?.data.name ?? r.event.product_id) : ''} {changed(r.event)}</small></p>
-          <p>{r.summary}</p>
-          {r.reasons.length > 0 && <ul>{r.reasons.map((x) => <li key={x}>{x}</li>)}</ul>}
-          {r.action && <Proposal key={r.action.hash} action={r.action} run={decide} />}
-          {r.toolCalls.length > 0 && (
-            <details>
-              <summary>근거와 실행 단계 (도구 {r.toolCalls.length}번, {(r.latencyMs / 1000).toFixed(1)}초)</summary>
-              <ol>{r.toolCalls.map((c, i) => <li key={i}>{c.tool} <small>{c.status}</small></li>)}</ol>
-              <pre>{JSON.stringify(r.evidence, null, 1)}</pre>
-            </details>
-          )}
-          {r.traceId && <p><small>LangSmith trace {r.traceId}</small></p>}
-        </article>
-      ))}
+      <header className="agent-top">
+        <div><h1>장보기 지킴이</h1><small>{data.name ?? userId}님 · <a href={`/?user=${userId}`}>대화로 돌아가기</a></small></div>
+        <button disabled={!!busy} onClick={() => check({})}>지금 확인</button>
+      </header>
+      <section className="agent-hero">
+        <b>{open.length ? `확인할 장바구니가 ${open.length}건 있어요` : '지금은 챙길 것이 없어요'}</b>
+        <p>살 이유가 생기면 장바구니를 준비해 둘게요.</p>
+        <div className="agent-stats"><span><b>{data.shelf.length}</b>지켜보는 상품</span><span><b>{due}</b>살 때 됨</span><span><b>{moved}</b>값 변동</span></div>
+      </section>
+      {seen && <p className="agent-note" role="status">{seen}</p>}
+      {busy && <p className="agent-note" role="status">확인하는 중…</p>}
+      {error && <p className="agent-note" role="alert">{error}</p>}
+      {open.map((r) => <Card key={r.executionId} r={r} decide={decide} />)}
+
+      <h2>지켜보는 상품</h2>
+      <ul className="shelf">{(all ? data.shelf : data.shelf.slice(0, 5)).map((p) => <Item key={p.productId} p={p} />)}</ul>
+      {data.shelf.length > 5 && <button className="agent-wide" onClick={() => setAll(!all)}>{all ? '접기' : `전체 ${data.shelf.length}개 보기`}</button>}
+
+      {answered.length > 0 && <><h2>지난 알림</h2>{answered.map((r) => <Card key={r.executionId} r={r} decide={decide} />)}</>}
+      {quiet.length > 0 && (
+        <details className="agent-fold"><summary>알리지 않고 넘긴 것 {quiet.length}건</summary>{quiet.map((r) => <Card key={r.executionId} r={r} decide={decide} />)}</details>
+      )}
+      <details className="agent-fold" open>
+        <summary>시연 도구 (상황 만들기)</summary>
+        <div className="agent-buttons">
+          <button disabled={!!busy} onClick={() => check({ simulate: 'price_rise' })}>값이 오른 상태로 확인</button>
+          {data.scenarios.map((s) => <button key={s.id} disabled={!!busy} onClick={() => send(s.id, '/api/agent/replay', { scenario: s.id })}>{s.title}</button>)}
+          <button disabled={!!busy} onClick={brief}>묶음 브리핑 만들기</button>
+          <button disabled={!!busy} onClick={() => send('reset', '/api/agent/reset', {})}>데모 초기화</button>
+        </div>
+        <small>{data.status.model}{data.status.ready ? '' : ' · 모델 키 없음'} · LangSmith {data.status.tracing ? '켜짐' : '꺼짐'}</small>
+      </details>
     </main>
   );
 }

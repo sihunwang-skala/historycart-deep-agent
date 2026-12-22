@@ -1,8 +1,14 @@
-# HistoryCart — a grocery agent that speaks only when something changed
+# HistoryCart — your next grocery cart, ready when there is a reason to buy
 
 Submission for the **2026 LangChain Personal Agent Hackathon**, built on **LangChain Deep Agents**.
 
 > Theme: *can the agent recognize what needs doing without being asked, and prepare the next useful step?*
+
+**Three rules**
+
+1. **Change, not noise.** Only a new fact that matters to this customer gets attention.
+2. **Ready, not just alerted.** When it speaks, the list, the alternative and the budget check are already done.
+3. **Yours to decide.** Nothing happens without approval, and every step can be checked.
 
 ## Problem and user
 
@@ -13,7 +19,7 @@ Submission for the **2026 LangChain Personal Agent Hackathon**, built on **LangC
 | Before | After |
 |---|---|
 | Open the shop, compare prices, remember what was bought when | A change arrives, the agent checks the records and a list is waiting for one click |
-| Alerts for every promotion | Nothing changed → nothing said |
+| Alerts for every promotion | A word only when there is something to decide |
 
 ## How it works
 
@@ -84,12 +90,12 @@ Put `OPENAI_API_KEY` into `.env`, then:
 .venv/bin/python -m uvicorn server.app:app --port 8787
 ```
 
-- Agent page: http://localhost:8787/agent?user=hyewon
+- Watch screen: http://localhost:8787/agent?user=hyewon
 - Chat: http://localhost:8787/?user=hyewon
 
 ### Demo
 
-1. **변화 확인** twice: baseline, then silence.
+1. **지금 확인** twice: the first look starts watching, the second finds nothing to say.
 2. **값이 오른 상태로 확인**: the agent investigates and waits for approval.
 3. Send the same event again (scenario **같은 사건이 다시 도착**): silent.
 4. **거절**, then replay: the rejected substitute is not offered again.

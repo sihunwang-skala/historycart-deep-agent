@@ -37,7 +37,8 @@ def register(app, limit, body_of, valid_session, Fail):
             async def scheduled():
                 return briefing.build(sessionId, userId, now)
             await locked(sessionId, userId, scheduled)
-        return {'status': status(), 'scenarios': scenarios.listing(userId), 'executions': [_named(r) for r in pipeline.records(sessionId, userId)]}
+        return {'status': status(), 'scenarios': scenarios.listing(userId), 'executions': [_named(r) for r in pipeline.records(sessionId, userId)],
+                'shelf': watch.shelf(sessionId, userId), 'name': store.get_persona(userId).get('name')}
 
     @app.post('/api/agent/events')
     async def event(request: Request):

@@ -43,7 +43,7 @@ def look(session_id, user_id, observations=None, today=None):
             rate = (now['price'] - before['price']) / before['price'] if before['price'] else 0
             if abs(rate) >= events.min_change(pattern, product_id in essentials) - 1e-9:
                 event('price_increase' if rate > 0 else 'price_decrease', product_id, before['price'], now['price'])
-                before['price'] = now['price']
+                before['previous'], before['price'] = before['price'], now['price']
             if before['available'] and not now['available']:
                 event('availability_change', product_id, True, False)
             before['available'] = now['available']
@@ -58,3 +58,24 @@ def look(session_id, user_id, observations=None, today=None):
 
 def forget(session_id, user_id):
     memory.update('ledger.json', {}, lambda ledger: ledger.pop(f'{session_id}|{user_id}', None))
+
+
+def shelf(session_id, user_id):
+    """The watched products as the screen shows them: what was seen, how it moved, and when it is next needed."""
+    seen = memory.read('ledger.json', {}).get(f'{session_id}|{user_id}', {})
+    moved = {}
+    for r in memory.read('executions.json', []):
+        e = r['event']
+        if r['sessionId'] == session_id and e['user_id'] == user_id and e['event_type'] in events.PRICE_TYPES:
+            moved[e['product_id']] = (e['previous_value'], e['current_value'])
+    rows = []
+    for p in store.patterns(user_id):
+        product = store.get_product(p['productId'])
+        mine = seen.get(p['productId'], {})
+        previous, price = moved.get(p['productId']) or (mine.get('previous'), mine.get('price', p['currentPrice']))
+        interval, since = p['expectedIntervalDays'], p['daysSinceLast']
+        rows.append({'productId': p['productId'], 'name': product['name'], 'imageUrl': product.get('imageUrl'), 'price': price,
+                     'previous': previous if previous != price else None, 'interval': interval, 'daysSince': since,
+                     'daysLeft': None if interval is None else round(interval - since), 'due': p['due'], 'lapsed': p['lapsed'],
+                     'available': mine.get('available', True), 'watching': bool(mine)})
+    return sorted(rows, key=lambda r: (r['previous'] is None, r['lapsed'], not r['due'], r['daysLeft'] if r['daysLeft'] is not None else 999))
