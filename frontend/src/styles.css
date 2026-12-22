@@ -1641,3 +1641,16 @@ details.shop-group.later[open] > summary { margin-bottom: 4px; }
 .ask-row + .ask-row { border-top: 1px solid #ece9e6; }
 .shot-row > .qty-row { flex: none; flex-direction: column; align-items: flex-end; margin-top: 0; }
 .steps .step-lines { margin: 6px 0 4px; padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--muted, #6b6b6b); }
+
+/* event-driven agent page */
+.agent-page { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+.agent-page article { background: #fff; border: 1px solid #eee; border-radius: 16px; padding: 14px 16px; margin: 12px 0; }
+.agent-page .agent-badge { float: right; font-size: 13px; background: #f4eef1; border-radius: 99px; padding: 2px 10px; }
+.agent-page .agent-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.agent-page button { border: 1px solid #ddd; background: #fff; border-radius: 99px; padding: 8px 14px; cursor: pointer; }
+.agent-page button.primary { background: #c33084; border-color: #c33084; color: #fff; }
+.agent-page button:disabled { opacity: .5; }
+.agent-page .agent-proposal { border-top: 1px solid #eee; margin-top: 8px; padding-top: 8px; }
+.agent-page li small { display: block; color: #666; }
+.agent-page input[type=number] { width: 56px; margin-left: 8px; }
+.agent-page pre { max-height: 240px; overflow: auto; background: #fafafa; font-size: 12px; white-space: pre-wrap; }

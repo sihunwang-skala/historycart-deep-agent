@@ -21,6 +21,8 @@ from .data_provenance import with_data_provenance
 from .orchestrator.slim import slim_event
 from .orchestrator.policy import limit_code
 from .data_report import data_report
+from .deep import chat as deep_chat
+from .deep.routes import register as register_agent
 from .evidence import explain_for, holding
 from . import guests
 from .flow import run_steps
@@ -214,6 +216,9 @@ async def stream(request, meta, execute):
             if not task.done():
                 cancel.abort()  # closing the page cancels the work still to be done
     return StreamingResponse(gen(), media_type='text/event-stream', headers=headers)
+
+
+register_agent(app, lambda r: limit(r), body_of, valid_session, Fail)
 
 
 # ---- health and accounts --------------------------------------------------------------------------
@@ -426,6 +431,9 @@ async def chat(request: Request):
     meta = {'sessionId': session_id, 'userId': user_id, 'kind': 'chat', 'input': text, 'previous': prev, 'overrides': overrides, 'resumedFrom': broken['id'] if broken else None}
 
     async def go(on_event, signal):
+        if deep_chat.enabled():
+            return await deep_chat.run_deep_request(sessionId=session_id, userId=user_id, message=text, previous=prev, overrides=overrides,
+                                                    cart=cart, context=ctx, onEvent=on_event, signal=signal)
         return await run_request(sessionId=session_id, userId=user_id, message=text, previous=prev, overrides=overrides, cart=cart, context=ctx,
                                  resume=checkpoints_of(broken) if broken else None, runtime=run_worker, onEvent=on_event, signal=signal)
     return await stream(request, meta, go)
@@ -763,6 +771,7 @@ dist = ROOT / 'frontend' / 'dist'
 if dist.exists():
     @app.get('/admin')
     @app.get('/shop')
+    @app.get('/agent')
     async def spa():
         return FileResponse(dist / 'index.html')
     app.mount('/', StaticFiles(directory=dist, html=True), name='static')
