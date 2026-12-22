@@ -8,6 +8,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -91,19 +92,56 @@ SCENES = [
     ('full_detail.jpg', '그래프로 보는 구매 패턴', '상품을 누르면 마지막 구매일과 평균 구매 주기가 나옵니다. 작년 이맘때 산 날, 달마다 산 횟수를 올해와 작년으로 비교한 그래프, 가격 변화도 나옵니다.'),
     ('silent.jpg', '평소엔 조용히', '평소에는 상품 18개를 지켜보기만 합니다. 달라진 게 없으면 말을 걸지 않고, 꼭 살 것과 작년에 산 것은 표시해 둡니다.'),
     ('approval.jpg', '값이 오르면 대안까지', '평소에 사던 제품의 가격이 오르면, 더 저렴한 대체품을 찾아 드립니다. 왕만두가 11,232원에서 14,040원으로 오르자 11,424원짜리 상품을 제안하고, 승인을 기다립니다.'),
-    ('tools.jpg', '13개의 도구로 확인', '랭체인 딥 에이전트가 도구를 직접 골라, 구매 주기와 가격, 대체품을 차례로 확인한 기록입니다.'),
     ('recent.jpg', '이미 샀다면 기다립니다', '알리지 않는 예시도 있습니다. 스팸은 값이 올랐지만 엿새 전에 사셨습니다. 아직 필요 없다고 판단해 알리지 않습니다.'),
     ('budget.jpg', '예산까지 맞춥니다', '예산을 바꾸는 예시입니다. 6만 원에서 3만 원으로 줄이면, 수량을 줄이고 일부는 미뤄 다시 맞춥니다.'),
-    ('web_lab.jpg', '운영 콘솔', '운영 콘솔에서는 요청 처리 상태를 보고, 계절이나 가격 같은 상황을 바꿔 판단을 시험합니다.'),
-    ('web_bench.jpg', '필요 없는 추천은 하지 않게', '가상 가구 시험에서 불필요한 추천은 0퍼센트였습니다.'),
-    ('console_numbers.jpg', '한눈에 보는 히스토리카트', '135가지 상황 시험을 모두 통과했고, 승인 전에 실행된 일은 없었습니다.'),
+    ('web_lab.jpg', '운영 콘솔', '운영 콘솔에서는 실행 기록과 사용자, 데이터를 확인하고, 상황을 바꿔 판단을 시험해 볼 수 있습니다.'),
+    ('web_bench.jpg', '필요 없는 추천은 하지 않게', '성능 시험을 예로 들면, 가상 가구의 구매 기록으로 시험했을 때 필요 없는 추천은 0퍼센트였습니다.'),
+    ('console_numbers.jpg', '한눈에 보는 히스토리카트', '또 135가지 상황을 만들어 시험해 모두 통과했고, 승인하기 전에는 아무것도 실행하지 않았습니다.'),
     ('done.jpg', '고민은 덜고, 결정만 하세요', '고민은 덜고, 결정만 하세요. 히스토리카트.'),
 ]
 
 
 # Extra seconds on screens that need time to be read or scrolled.
 HOLD: dict[str, float] = {}
-KEYWORDS = {'chat.jpg': '대화 · 장바구니 · 가격 알림 · 지켜보기 · 구매 패턴', 'console_feat1.jpg': '떨어질 것 · 계절 상품 · 손님 준비', 'console_feat2.jpg': '캘린더 · 영양 정보 · 식비 줄이기', 'console_feat3.jpg': '더 싼 상품 · 가족 식단 · 오른 값 대안', 'scroll_ideas.jpg': '66가지 기능', 'full_run.jpg': '이번 주 장보기 챙기기', 'scroll_products.jpg': '상품 2,467개', 'key_me.jpg': '내 정보와 내가 정한 기준', 'scroll_history.jpg': '약 2년간의 날짜별 기록', 'full_detail.jpg': '작년 비교 그래프', 'silent.jpg': '지켜보는 상품', 'approval.jpg': '11,232원 → 14,040원 · 대안 11,424원', 'tools.jpg': '딥 에이전트 도구 호출', 'recent.jpg': '6일 전 구매 → 알리지 않음', 'budget.jpg': '6만 원 → 3만 원', 'rejected.jpg': '거절 · 중복 알림 없음', 'console_overview.jpg': '요청과 처리 상태', 'console_lab.jpg': '상황별 판단 시험', 'console_data.jpg': '가격 조사 27만여 건', 'bench.jpg': '불필요 추천 0% · 정밀도 65.6%', 'console_numbers.jpg': '135/135 통과', 'done.jpg': '결정은 사용자가'}
+# Beside the phone: what this screen is, then its key words.
+SIDE = {
+    'chat.jpg': ('장보기를 미리 준비', ['구매 이력 기억', '장바구니', '가격 알림']),
+    'scroll_ideas.jpg': ('장보기 기능 66가지', ['장보기·목록', '절약·가격', '구매 기록', '가족 식단·영양']),
+    'full_run.jpg': ('예산 안에서 장보기', ['예산 60,000원', '살 때 된 상품']),
+    'console_feat1.jpg': ('챙기고 준비하기', ['곧 떨어질 것', '계절 상품', '손님 준비']),
+    'console_feat2.jpg': ('생활에 맞추기', ['캘린더', '영양 정보', '식비 줄이기']),
+    'console_feat3.jpg': ('가격과 식단', ['더 싼 상품', '가족 식단', '오른 값 대안']),
+    'scroll_products.jpg': ('전체 상품', ['2,467개', '나에게 맞는 순서', '떨어질 때 표시']),
+    'key_me.jpg': ('사용자 정보 12가지', ['가족 인원', '꼭 사는 상품', '안 사는 브랜드', '용량·가격 취향']),
+    'scroll_history.jpg': ('약 2년의 구매 기록', ['언제', '무엇을', '얼마에']),
+    'full_detail.jpg': ('구매 패턴 그래프', ['구매 주기', '작년과 비교', '가격 변화']),
+    'silent.jpg': ('달라진 게 없으면 조용히', ['상품 18개 지켜보기', '꼭 사는 것 표시', '작년에 산 것 표시']),
+    'approval.jpg': ('값이 오르면 대안 제안', ['11,232원 → 14,040원', '대안 11,424원', '승인 후 반영']),
+    'recent.jpg': ('최근에 샀으면 알리지 않음', ['6일 전 구매', '알림 없음']),
+    'budget.jpg': ('바뀐 예산에 맞춤', ['6만 원 → 3만 원', '수량 조정', '일부 보류']),
+    'done.jpg': ('결정은 사용자가', ['승인', '수정', '거절']),
+}
+
+
+def subtitles(clip, text, length, tmp, n):
+    """Burn the spoken words, one line at a time, into the strip under the screen."""
+    rows = [row for sentence in re.split(r'(?<=[.?])\s+', text) for row in textwrap.wrap(sentence, 46, break_long_words=False, break_on_hyphens=False)]
+    spoken, at = max(length - 1.0, 1), 0.0
+    inputs, graph, last = [], [], '0'
+    for i, row in enumerate(rows):
+        html, png = tmp / f'{n}-sub{i}.html', tmp / f'{n}-sub{i}.png'
+        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{STYLE}html,body{{width:1280px;height:720px;margin:0;overflow:hidden;background:#f8f8f6}}'
+                        f'div{{height:60px;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:600;color:#222;white-space:nowrap}}</style><div>{row}</div>', 'utf8')
+        chrome(['--window-size=1280,720', f'--screenshot={png}', html.as_uri()])
+        end = at + spoken * len(row) / sum(map(len, rows))
+        inputs += ['-i', str(png)]
+        graph.append(f"[{i + 1}]crop=1280:60:0:0[c{i}];[{last}][c{i}]overlay=0:660:enable='between(t,{at:.2f},{length if i == len(rows) - 1 else end - 0.01:.2f})'[o{i}]")
+        last, at = f'o{i}', end
+    out = tmp / f'{n}-subbed.mp4'
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(clip), *inputs, '-filter_complex', ';'.join(graph), '-map', f'[{last}]', '-r', '30',
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(out)], check=True)
+    out.replace(clip)
+
 
 
 def chrome(args):
@@ -160,7 +198,8 @@ def phone_clip(pages, frame, clip, length, tmp):
         inputs += ['-loop', '1', '-framerate', '30', '-t', f'{each + 0.5:.2f}', '-i', str(still)]
         # Scroll at an even, ordinary speed and stop at the bottom. The feature list goes all the way down in its scene.
         speed = f'max(300,(ih-{VIEW})/{max(each - 1.5, 1):.2f})' if name == 'full_ideas.jpg' else '300'
-        move = f"'min(ih-{VIEW},{speed}*max(t-0.6,0))'"
+        seconds_moving = 99 if name == 'full_ideas.jpg' else 5  # a long list moves for five seconds, then rests
+        move = f"'min(ih-{VIEW},{speed}*min(max(t-0.6,0),{seconds_moving}))'"
         graph.append(f"[{i}]crop={WIDE}:{VIEW}:0:{move},pad={WIDE}:{TALL}:0:{(TALL - VIEW) // 2}:white,format=yuv420p[p{i}]")
     last = 'p0'
     for i in range(1, len(pages)):
@@ -173,6 +212,21 @@ def phone_clip(pages, frame, clip, length, tmp):
     graph.append(f'[{last}]format=rgba[s];[{n + 1}]format=gray[m];[s][m]alphamerge[r];[{n}][r]overlay=475:10')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-loop', '1', '-framerate', '30', '-i', str(frame), '-loop', '1', '-framerate', '30', '-i', str(mask),
                     '-filter_complex', ';'.join(graph), '-t', f'{length:.2f}', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(clip)], check=True)
+
+
+def page_turns(pages, html_of, clip, length, tmp):
+    """Several admin pages in the same browser window, one after another."""
+    each, inputs, graph, last = length / len(pages), [], [], '0'
+    for i, page in enumerate(pages):
+        html, png = tmp / f'web{i}.html', tmp / f'web{i}.png'
+        html.write_text(html_of(ROOT / 'docs' / 'screens' / page), 'utf8')
+        chrome(['--window-size=1280,720', f'--screenshot={png}', html.as_uri()])
+        inputs += ['-loop', '1', '-framerate', '30', '-t', f'{each + 0.5:.2f}', '-i', str(png)]
+        if i:
+            graph.append(f'[{last}][{i}]xfade=transition=fade:duration=0.3:offset={i * each:.2f}[x{i}]')
+            last = f'x{i}'
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', ';'.join(graph), '-map', f'[{last}]', '-t', f'{length:.2f}', '-r', '30',
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(clip)], check=True)
 
 
 def video(tmp):
@@ -192,7 +246,15 @@ def video(tmp):
                      f'<img src="{view.as_uri()}" style="display:block;width:100%;height:auto;max-height:600px;object-fit:cover;object-position:top"></div>')
         if shot in PHONE:
             shown = '<div style="width:346px;height:656px;border:8px solid #222;border-radius:38px;background:#fff"></div>'
-        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div><div class="t"><b>{title}</b></div>', 'utf8')
+        sides = ''
+        if shot in SIDE:
+            head, words = SIDE[shot]
+            sides = (f'<div style="position:absolute;left:30px;width:400px;top:0;height:660px;display:flex;align-items:center;justify-content:flex-end;'
+                     f'text-align:right;font-size:34px;font-weight:800;color:#b33a7a;word-break:keep-all">{head}</div>'
+                     '<div style="position:absolute;left:850px;width:400px;top:0;height:660px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px">'
+                     + ''.join(f'<span style="font-size:24px;color:#333;background:#fff;border:2px solid #ecd3e0;border-radius:30px;padding:10px 22px">{w}</span>' for w in words)
+                     + '</div>')
+        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div>{sides}', 'utf8')
         chrome(['--window-size=1280,720', f'--screenshot={png}', html.as_uri()])
         # The system voice is used only to measure how long the sentence takes to read.
         subprocess.run(['say', '-v', 'Yuna', '-r', '180', '-o', str(voice), text], check=True)
@@ -204,6 +266,11 @@ def video(tmp):
         else:
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-framerate', '30', '-i', str(png), '-t', f'{length:.2f}', '-r', '30',
                             '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(clip)], check=True)
+        if shot == 'web_lab.jpg':
+            frame_html = html.read_text('utf8')
+            page_turns(['web_trace.jpg', 'web_users.jpg', 'web_data.jpg', 'web_lab.jpg'],
+                       lambda page: frame_html.replace(view.as_uri(), page.as_uri()), clip, length, tmp)
+        subtitles(clip, text, length, tmp, n)
         script.append(f'| {int(clock // 60)}:{int(clock % 60):02d} | {title} | {text} |')
         clock += length
         parts.append(clip)
