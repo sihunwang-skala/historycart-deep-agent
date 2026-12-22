@@ -1,3 +1,5 @@
+## 🌐 [한국어로 읽기 (Korean) 👉 여기를 누르세요](README.ko.md)
+
 # HistoryCart — your next grocery cart, ready when there is a reason to buy
 
 Submission for the **2026 LangChain Personal Agent Hackathon**, built on **LangChain Deep Agents**.
@@ -6,13 +8,13 @@ Submission for the **2026 LangChain Personal Agent Hackathon**, built on **LangC
 
 **Demo video**
 
-**한국어 (2:59)**
-
-https://github.com/user-attachments/assets/2f4f6072-3ce7-4827-8795-9a448a7a1687
-
 **English (2:19)**
 
-https://github.com/user-attachments/assets/a3df52a7-2a72-4f1c-8e54-ad02a837dcca
+https://github.com/user-attachments/assets/f6526333-b3d0-4b29-addf-43a086c6fbeb
+
+**Korean (2:59)**
+
+https://github.com/user-attachments/assets/6bf6d40a-109f-4fbf-87de-5522fb5ae181
 
 **Also see:** [HistoryCart without LangChain](https://github.com/sihunwang-skala/grocery-agent-py), our own orchestrator ([try it online](https://historycart-agent.onrender.com/))
 
@@ -151,15 +153,6 @@ Method and results: [docs/EVALUATION.md](docs/EVALUATION.md). Records from real 
 | **Existed before** | purchase-pattern analysis, price and unit-price calculation, substitutes, budget optimizer, preference store, deterministic validation, chat UI, custom orchestrator |
 | **New for this submission** | `server/deep/` (Deep Agent, LangChain tools, LangGraph flow, ledger, gate, approval, memory), agent page, event scenarios, evaluation runner |
 | **Changed** | chat now runs on the Deep Agent (short commands are still handled by code); `AGENT_RUNTIME=legacy` runs the former orchestrator, which is kept for comparison and for its admin event routes |
-
-## Known limits
-
-- Events come from local replay or the ledger comparison; there is no live shop or price feed.
-- Data is synthetic; results show behaviour, not effect on real customers.
-- Demo accounts are shared and unauthenticated; agent memory is per account.
-- One server process; approval state is file-based.
-- "Execute" stores a list. No ordering or payment integration.
-- The briefing appears inside the app only; there is no push, email or background scheduler.
 
 ## Roadmap
 
