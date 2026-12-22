@@ -43,7 +43,7 @@ KO = [('All cases that ran', '실행한 사례 통과'), ('All cases', '전체 �
       ('Silent when it should be (no false alert)', '조용해야 할 때 조용함'), ('Duplicate events suppressed', '중복 사건 억제'),
       ('Budget and exclusion respected', '예산·제외 설정 지킴'), ('Nothing executed before approval', '승인 전 실행 없음'),
       ('Rejection, correction and repeat approval handled', '거절·정정·중복 승인 처리'), ('Proposed items backed by a tool result', '제안 상품에 조회 근거 있음'),
-      ('Model calls on silent and duplicate events', '조용한 사건의 모델 호출'), ('Latency median / max', '판단 시간 중앙값 / 최대'),
+      ('Model calls on silent and duplicate events', '조용한 사건의 모델 호출'),
       ('Model calls per run (average)', '실행당 모델 호출')]
 
 
@@ -77,16 +77,25 @@ def pages():
 
 
 SCENES = [
-    ('chat.jpg', '누구를 위한 것인가', '장 볼 시간이 부족한 사람을 위한 에이전트, 히스토리카트입니다. 원칙은 세 가지입니다. 바뀐 것만 알립니다. 알릴 때는 준비를 끝내 둡니다. 결정은 사용자가 합니다.'),
-    ('silent.jpg', '지켜보는 상품', '평소 사는 상품을 지켜봅니다. 마지막으로 본 값과 다음에 살 때를 한눈에 보여 줍니다. 지금 확인을 눌러도 달라진 것이 없으면 모델을 부르지 않고 그대로 둡니다.'),
-    ('approval.jpg', '의미 있는 변화', '이번에는 자주 사는 왕만두 값이 올랐습니다. 묻지 않아도 에이전트가 구매 시기와 가격을 확인하고, 더 저렴한 대체품까지 확인한 목록을 만들어 승인을 기다립니다.'),
-    ('tools.jpg', 'Deep Agents의 실행 단계', '랭체인 딥 에이전트가 구매 빈도, 선호, 가격 기록, 대체품, 과거 결정을 직접 조회하고 예산을 계산한 순서입니다. 모든 단계가 기록에 남습니다.'),
-    ('recent.jpg', '방금 샀다면', '방금 산 상품은 값이 올라도 지금 필요하지 않습니다. 이유만 기록하고 조용히 있습니다.'),
-    ('rejected.jpg', '거절', '사용자가 거절하면 그 제안은 다시 실행할 수 없습니다. 거절한 대체품은 값이 더 오르기 전까지 다시 권하지 않습니다.'),
-    ('duplicate.jpg', '중복', '같은 사건이 다시 도착해도 알림은 반복되지 않습니다.'),
-    ('budget.jpg', '개인화', '예산을 삼만 원으로 줄이면 행동이 달라집니다. 수량을 줄이고 일부는 보류해 예산 안의 목록을 만듭니다.'),
-    ('done.jpg', '결과', '승인하면 목록이 한 번만 저장됩니다. 주문이나 결제는 하지 않습니다. 살 이유가 생기면 장바구니를 준비해 두는 히스토리카트였습니다.'),
+    ('chat.jpg', '장보기, 매번 처음부터 하지 않도록', '장을 볼 때마다 뭐가 떨어졌는지, 뭘 살 때가 됐는지 다시 떠올리시나요? 히스토리카트는 여러분의 구매 이력을 기억하고 다음 장보기를 먼저 준비합니다.'),
+    ('history.jpg', '구매 이력을 기억합니다', '날짜별, 상품별 구매 기록을 기억합니다. 무엇을 자주 샀고 마지막으로 언제 샀는지가 다음 장보기의 출발점입니다.'),
+    ('cart.jpg', '장바구니가 먼저 준비됩니다', '얼마마다 사는지 보고, 살 때가 된 상품을 수량까지 맞춰 담아 둡니다. 최근에 사서 아직 남아 있을 상품은 알아서 뺍니다.'),
+    ('silent.jpg', '작년 이맘때와 꼭 살 것', '작년 이맘때 샀던 계절 상품과, 꼭 사야 한다고 정한 상품은 따로 표시해 지켜봅니다. 필수 상품은 값이 조금만 움직여도 더 민감하게 살핍니다.'),
+    ('approval.jpg', '값이 오르면 대안까지', '평소 사던 왕만두가 11,232원에서 14,040원으로 올랐습니다. 히스토리카트가 먼저 알아차리고, 11,424원짜리 대체 상품까지 찾아 바꿀지 물어봅니다.'),
+    ('recent.jpg', '이미 샀다면 기다립니다', '스팸 값도 올랐습니다. 하지만 엿새 전에 이미 사셨죠. 2주마다 사는 상품이라도 최근에 샀다면 알리지 않고 기다립니다.'),
+    ('budget.jpg', '예산까지 맞춥니다', '예산을 6만 원에서 3만 원으로 줄이면 국은 세 개에서 한 개로 줄이고 만두는 다음으로 미뤄, 24,921원에 맞춰 줍니다.'),
+    ('tools.jpg', '13개의 도구로 확인', '랭체인 딥 에이전트가 13개의 도구 중 필요한 것을 골라 구매 주기, 가격 기록, 대체품, 과거 결정을 직접 확인합니다.'),
+    ('rejected.jpg', '결정은 언제나 사용자', '마음에 안 들면 거절하세요. 거절한 대체품은 값이 더 오르기 전까지 다시 꺼내지 않고, 같은 소식은 두 번 알리지 않습니다.'),
+    ('ideas.jpg', '말로 시키는 66가지', '대화로도 부탁할 수 있습니다. 이번 주 장보기, 식비 줄이기, 가격 비교, 가족 식단, 영양 정보까지 66가지 요청이 준비돼 있습니다.'),
+    ('console_data.jpg', '데이터로 움직입니다', '상품 3,059개, 공공 가격 조사 27만여 건, 구매 이력 3,114건을 바탕으로 합니다.'),
+    ('bench.jpg', '필요 없는 추천은 하지 않게', '가상 가구 100곳의 구매 3만 7천여 건으로 과거 시점 시험을 했습니다. 불필요한 추천은 0퍼센트, 정밀도 65.6퍼센트로 비교한 방식 중 가장 높았습니다.'),
+    ('console_users.jpg', '사람마다 다르게', '같은 소식이라도 사람마다 다르게 챙깁니다. 예산과 구매 이력, 알려 준 취향을 고객별로 따로 관리합니다.'),
+    ('console_numbers.jpg', '한눈에 보는 히스토리카트', '알려야 할 때와 조용해야 할 때를 135가지 상황으로 시험해 모두 통과했고, 승인 전에 실행된 일은 한 번도 없었습니다.'),
+    ('done.jpg', '고민은 덜고, 결정만 하세요', '확인하고 승인만 누르면 장바구니가 준비됩니다. 주문과 결제는 여러분이 결정합니다. 히스토리카트.'),
 ]
+
+
+KEYWORDS = {'chat.jpg': '구매 이력으로 먼저 준비', 'history.jpg': '날짜별 · 상품별 기록', 'cart.jpg': '살 때 된 것만, 최근 산 것은 제외', 'silent.jpg': '꼭 사기 · 작년 이맘때 표시', 'approval.jpg': '11,232원 → 14,040원 · 대안 11,424원', 'recent.jpg': '6일 전 구매 → 알리지 않음', 'budget.jpg': '6만 원 → 3만 원 · 24,921원', 'tools.jpg': '딥 에이전트가 직접 조회', 'rejected.jpg': '거절 가능 · 중복 알림 없음', 'ideas.jpg': '대화로 바로 요청', 'console_data.jpg': '상품 3,059개 · 가격 조사 27만여 건', 'bench.jpg': '불필요 추천 0% · 정밀도 65.6%', 'console_users.jpg': '고객별 예산 · 이력 · 취향', 'console_numbers.jpg': '135/135 통과 · 승인 전 실행 0건', 'done.jpg': '주문과 결제는 사용자가'}
 
 
 def chrome(args):
@@ -109,9 +118,20 @@ def video(tmp):
     """Silent video with the narration on screen; the voice is recorded by the presenter."""
     parts, script, clock = [], ['# Narration (record over submission/demo.mp4)', '', '| Time | Scene | Say |', '|---|---|---|'], 0.0
     for n, (shot, title, text) in enumerate(SCENES):
-        css = STYLE + 'body{width:1280px;height:720px;background:#f8f8f6;position:relative;overflow:hidden}.s{position:absolute;top:10px;left:60px;width:420px;height:700px}.s img{max-width:420px;max-height:700px}.t{position:absolute;left:540px;right:60px;top:0;height:720px;display:flex;flex-direction:column;justify-content:center}h1{font-size:40px}.t p{font-size:28px;line-height:1.7;word-break:keep-all}'
+        # The screen is large and the words are few: the presenter says the sentences.
+        src, view = ROOT / 'docs' / 'screens' / shot, tmp / f'{n}-view.png'
+        size = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', str(src)], capture_output=True, text=True, check=True).stdout
+        w, h = map(int, size.strip().split(','))
+        if h > w * 1.5:
+            # A phone screen is cut in two and laid side by side, so it shows twice as large.
+            trim = 'crop=606:1290:72:66' if shot in ('chat.jpg', 'history.jpg', 'cart.jpg', 'ideas.jpg') else 'crop=iw-90:ih:45:0'
+            graph = f'[0]{trim},split[a][b];[a]crop=iw:ih/2:0:0,pad=iw+24:ih:0:0:0xf8f8f6[l];[b]crop=iw:ih/2:0:ih/2[r];[l][r]hstack'
+        else:
+            graph = '[0]null'
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(src), '-filter_complex', graph, '-frames:v', '1', str(view)], check=True)
+        css = STYLE + 'body{width:1280px;height:720px;background:#f8f8f6;margin:0;overflow:hidden}.s{width:1280px;height:660px;display:flex;align-items:center;justify-content:center}.s img{width:1260px;height:650px;object-fit:contain}.t{height:60px;display:flex;align-items:center;justify-content:center;gap:14px}b{font-size:24px;color:#b33a7a}span{font-size:20px;color:#555}'
         html, png, voice, clip = tmp / f'{n}.html', tmp / f'{n}.png', tmp / f'{n}.aiff', tmp / f'{n}.mp4'
-        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{img(shot)}</div><div class="t"><h1>{title}</h1><p>{text}</p></div>', 'utf8')
+        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s"><img src="{view.as_uri()}"></div><div class="t"><b>{title}</b><span>{KEYWORDS.get(shot, "")}</span></div>', 'utf8')
         chrome(['--window-size=1280,720', f'--screenshot={png}', html.as_uri()])
         # The system voice is used only to measure how long the sentence takes to read.
         subprocess.run(['say', '-v', 'Yuna', '-r', '180', '-o', str(voice), text], check=True)

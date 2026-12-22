@@ -1684,3 +1684,5 @@ details.shop-group.later[open] > summary { margin-bottom: 4px; }
 .agent-token { display: flex; gap: 6px; align-items: baseline; margin: 0 0 10px; font-size: 13px; color: var(--sub); }
 .agent-token b { color: var(--brand); font-size: 15px; }
 .agent-token span { margin-left: auto; font-size: 12px; }
+.shelf-tags { display: flex; gap: 4px; margin: 2px 0; }
+.shelf-tags em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--brand); border: 1px solid currentColor; border-radius: 6px; padding: 0 5px; }

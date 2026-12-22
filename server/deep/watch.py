@@ -68,6 +68,7 @@ def shelf(session_id, user_id):
         e = r['event']
         if r['sessionId'] == session_id and e['user_id'] == user_id and e['event_type'] in events.PRICE_TYPES:
             moved[e['product_id']] = (e['previous_value'], e['current_value'])
+    essentials = set(store.get_feedback(session_id, user_id)['essentials'])
     rows = []
     for p in store.patterns(user_id):
         product = store.get_product(p['productId'])
@@ -77,5 +78,6 @@ def shelf(session_id, user_id):
         rows.append({'productId': p['productId'], 'name': product['name'], 'imageUrl': product.get('imageUrl'), 'price': price,
                      'previous': previous if previous != price else None, 'interval': interval, 'daysSince': since,
                      'daysLeft': None if interval is None else round(interval - since), 'due': p['due'], 'lapsed': p['lapsed'],
+                     'essential': p['productId'] in essentials, 'seasonal': p['seasonal'],
                      'available': mine.get('available', True), 'watching': bool(mine)})
-    return sorted(rows, key=lambda r: (r['previous'] is None, r['lapsed'], not r['due'], r['daysLeft'] if r['daysLeft'] is not None else 999))
+    return sorted(rows, key=lambda r: (r['previous'] is None, not r['essential'], not r['seasonal'], r['lapsed'], not r['due'], r['daysLeft'] if r['daysLeft'] is not None else 999))

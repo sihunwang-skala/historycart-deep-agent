@@ -77,6 +77,7 @@ function Item({ p }) {
       {p.imageUrl ? <img src={p.imageUrl} alt="" loading="lazy" /> : <span className="shelf-blank" />}
       <div>
         <b>{p.name}</b>
+        {(p.essential || p.seasonal) && <span className="shelf-tags">{p.essential && <em>꼭 사기</em>}{p.seasonal && <em>작년 이맘때 구매</em>}</span>}
         <small className={p.due && !p.lapsed ? 'due' : ''}>{when}{p.interval ? ` · ${Math.round(p.interval)}일마다` : ''}</small>
       </div>
       <div className="shelf-price">
