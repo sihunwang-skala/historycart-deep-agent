@@ -14,7 +14,7 @@ A prepared shopping list, 66 requests, purchase patterns, a quiet watch that spe
 
 **English (2:19)**
 
-https://github.com/user-attachments/assets/edb73d13-69b1-4927-9000-7207c2e9087b
+https://github.com/user-attachments/assets/9efa977f-69c3-4b00-baae-e5d32556a8e9
 
 ### 2. Orchestration in detail: how it works inside (our own orchestrator, without LangChain)
 
@@ -22,7 +22,7 @@ https://github.com/user-attachments/assets/edb73d13-69b1-4927-9000-7207c2e9087b
 
 **English (6:03)**
 
-https://github.com/user-attachments/assets/13288aae-0f88-4614-816b-9db52dce2fc2
+https://github.com/user-attachments/assets/b85c8561-fb5c-4892-a73d-a4450b56de74
 
 **Also see:** [HistoryCart without LangChain](https://github.com/sihunwang-skala/grocery-agent-py), our own orchestrator ([try it online](https://historycart-agent.onrender.com/))
 
