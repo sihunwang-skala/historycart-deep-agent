@@ -122,21 +122,22 @@ def video(tmp):
         src, view = ROOT / 'docs' / 'screens' / shot, tmp / f'{n}-view.png'
         size = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', str(src)], capture_output=True, text=True, check=True).stdout
         w, h = map(int, size.strip().split(','))
-        if h > w * 1.5:
-            # A phone screen is cut in two and laid side by side, so it shows twice as large.
-            trim = 'crop=606:1290:72:66' if shot in ('chat.jpg', 'history.jpg', 'cart.jpg', 'ideas.jpg') else 'crop=iw-90:ih:45:0'
-            graph = f'[0]{trim},split[a][b];[a]crop=iw:ih/2:0:0,pad=iw+24:ih:0:0:0xf8f8f6[l];[b]crop=iw:ih/2:0:ih/2[r];[l][r]hstack'
-        else:
-            graph = '[0]null'
+        phone = h > w * 1.5
+        trim = 'crop=606:1290:72:66' if shot in ('chat.jpg', 'history.jpg', 'cart.jpg', 'ideas.jpg') else 'crop=iw-90:ih:45:0'
+        # One phone screen, shown wide and scrolled from top to bottom.
+        graph = f'[0]{trim},scale=560:-2' if phone else '[0]null'
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(src), '-filter_complex', graph, '-frames:v', '1', str(view)], check=True)
         css = STYLE + 'body{width:1280px;height:720px;background:#f8f8f6;margin:0;overflow:hidden}.s{width:1280px;height:660px;display:flex;align-items:center;justify-content:center}.s img{width:1260px;height:650px;object-fit:contain}.t{height:60px;display:flex;align-items:center;justify-content:center;gap:14px}b{font-size:24px;color:#b33a7a}span{font-size:20px;color:#555}'
         html, png, voice, clip = tmp / f'{n}.html', tmp / f'{n}.png', tmp / f'{n}.aiff', tmp / f'{n}.mp4'
-        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s"><img src="{view.as_uri()}"></div><div class="t"><b>{title}</b><span>{KEYWORDS.get(shot, "")}</span></div>', 'utf8')
+        shown = '' if phone else f'<img src="{view.as_uri()}">'
+        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div><div class="t"><b>{title}</b><span>{KEYWORDS.get(shot, "")}</span></div>', 'utf8')
         chrome(['--window-size=1280,720', f'--screenshot={png}', html.as_uri()])
         # The system voice is used only to measure how long the sentence takes to read.
         subprocess.run(['say', '-v', 'Yuna', '-r', '180', '-o', str(voice), text], check=True)
         length = seconds(voice) + 1.2
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-i', str(png), '-t', f'{length:.2f}', '-r', '30', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', str(clip)], check=True)
+        move = f"[1]crop=560:'min(ih,650)':0:'(ih-oh)*clip((t-1.5)/{max(length - 3, 1):.2f},0,1)'[m];[0][m]overlay=360:5" if phone else '[0]null'
+        inputs = ['-loop', '1', '-framerate', '30', '-i', str(png)] + (['-loop', '1', '-framerate', '30', '-i', str(view)] if phone else [])
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', move, '-t', f'{length:.2f}', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(clip)], check=True)
         script.append(f'| {int(clock // 60)}:{int(clock % 60):02d} | {title} | {text} |')
         clock += length
         parts.append(clip)
