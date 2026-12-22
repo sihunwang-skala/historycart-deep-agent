@@ -1,12 +1,13 @@
 """HTTP routes of the event-driven agent. The same session and rate limits as the rest of the server apply."""
 import asyncio
+from datetime import datetime
 
 from fastapi import Request
 
 from .. import store
 from ..jsutil import now_iso
 from ..session_lock import with_session_lock
-from . import actions, pipeline, scenarios, watch
+from . import actions, briefing, pipeline, scenarios, watch
 from .model import has_key, model_name, provider
 
 
@@ -31,6 +32,11 @@ def register(app, limit, body_of, valid_session, Fail):
     @app.get('/api/agent/state')
     async def state(sessionId: str = '', userId: str = ''):
         who(sessionId, userId)
+        now = datetime.now()
+        if briefing.due(sessionId, userId, now):
+            async def scheduled():
+                return briefing.build(sessionId, userId, now)
+            await locked(sessionId, userId, scheduled)
         return {'status': status(), 'scenarios': scenarios.listing(userId), 'executions': [_named(r) for r in pipeline.records(sessionId, userId)]}
 
     @app.post('/api/agent/events')
@@ -65,6 +71,18 @@ def register(app, limit, body_of, valid_session, Fail):
         async def work():
             return [await pipeline.handle(session_id, e, dry_run=True) for e in events_]
         return {'executions': await locked(session_id, user_id, work)}
+
+    @app.post('/api/agent/briefing')
+    async def brief_now(request: Request):
+        limit(request)
+        body = await body_of(request)
+        session_id, user_id = body.get('sessionId'), body.get('userId')
+        who(session_id, user_id)
+
+        async def work():
+            waiting = len(briefing.waiting(session_id, user_id))
+            return {'waiting': waiting, 'briefing': briefing.build(session_id, user_id, datetime.now())}
+        return await locked(session_id, user_id, work)
 
     @app.post('/api/agent/watch')
     async def look(request: Request):

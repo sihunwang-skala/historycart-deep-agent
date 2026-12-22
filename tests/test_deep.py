@@ -8,7 +8,7 @@ from langchain_core.messages import AIMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 
 from server import store
-from server.deep import actions, chat, memory, pipeline, scenarios
+from server.deep import actions, chat, events, memory, pipeline, scenarios
 
 
 class Scripted(BaseChatModel):
@@ -262,3 +262,39 @@ def test_a_product_in_the_list_never_says_it_was_left_out():
     from server.deep import draft as drafts
     made = drafts.build(session(), 'hyewon', [{'originalId': rise()['product_id'], 'quantity': 1, 'reason': '예산 축소로 이번에 제외'}])
     assert all('제외' not in i['reason'] for i in made['items'] if i['buyNow'])
+
+
+def test_several_waiting_proposals_become_one_and_nothing_waiting_is_silent():
+    from datetime import datetime
+    from server.deep import actions as acts, briefing, draft as drafts
+    sid, now = session(), datetime(2026, 12, 22, 13, 0)
+    assert briefing.build(sid, 'hyewon', now) is None
+    ids = [p['productId'] for p in store.patterns('hyewon')[:2]]
+    for n, product in enumerate(ids):
+        made = drafts.build(sid, 'hyewon', [{'originalId': product, 'quantity': 1}], requested=True)
+        acts.create(sid, 'hyewon', f'exe-b{n}', made, True)
+        memory.update('executions.json', [], lambda rows, n=n: rows.append({'executionId': f'exe-b{n}', 'sessionId': sid, 'notify': 'digest',
+                                                                           'event': {'user_id': 'hyewon'}}))
+    record = briefing.build(sid, 'hyewon', now)
+    assert record and len(record['mergedFrom']) == 2 and record['usage']['modelCalls'] == 0
+    assert len([a for a in acts.listing(sid, 'hyewon') if a['status'] in acts.OPEN]) == 1
+    assert briefing.build(sid, 'hyewon', now) is None
+    done = run(pipeline.decide(record['actionId'], sid, 'hyewon', 'approve', acts.get(record['actionId'])['hash']))
+    assert done['status'] == 'EXECUTED'
+
+
+def test_a_scheduled_hour_is_due_once():
+    from datetime import datetime
+    from server.deep import briefing
+    sid = session()
+    assert not briefing.due(sid, 'hyewon', datetime(2026, 12, 22, 7, 0))
+    assert briefing.due(sid, 'hyewon', datetime(2026, 12, 22, 13, 5))
+    briefing.build(sid, 'hyewon', datetime(2026, 12, 22, 13, 5))
+    assert not briefing.due(sid, 'hyewon', datetime(2026, 12, 22, 17, 59))
+    assert briefing.due(sid, 'hyewon', datetime(2026, 12, 22, 18, 0))
+
+
+def test_weekly_and_essential_products_are_watched_more_closely():
+    assert events.min_change({'expectedIntervalDays': 7}) == events.min_change() / 2
+    assert events.min_change({'expectedIntervalDays': 21}) == events.min_change()
+    assert events.min_change({'expectedIntervalDays': 21}, essential=True) == events.min_change() / 2

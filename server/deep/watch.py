@@ -21,6 +21,7 @@ def look(session_id, user_id, observations=None, today=None):
         if o.get('productId') in seen_now:
             seen_now[o['productId']] = {**seen_now[o['productId']], **{k: o[k] for k in ('price', 'available') if k in o}}
     patterns = {p['productId']: p for p in store.patterns(user_id)}
+    essentials = store.get_feedback(session_id, user_id)['essentials']
     out = []
 
     def event(type_, product_id, previous=None, current=None):
@@ -40,7 +41,7 @@ def look(session_id, user_id, observations=None, today=None):
                 mine[product_id] = {'price': now['price'], 'available': now['available'], 'due': due}
                 continue
             rate = (now['price'] - before['price']) / before['price'] if before['price'] else 0
-            if abs(rate) >= events.min_change() - 1e-9:
+            if abs(rate) >= events.min_change(pattern, product_id in essentials) - 1e-9:
                 event('price_increase' if rate > 0 else 'price_decrease', product_id, before['price'], now['price'])
                 before['price'] = now['price']
             if before['available'] and not now['available']:

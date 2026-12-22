@@ -30,6 +30,9 @@ watch / event ─► ledger + gate (code, no model) ─► Deep Agent (read tool
 4. **Validation** (`server/deep/draft.py`): product ids, exclusions, rejected substitutes, quantities and budget are re-checked by code. An amount with no source in a tool result is removed.
 5. **Approval** (`server/deep/pipeline.py`): a LangGraph `interrupt` with a SQLite checkpoint. The model has no execute tool.
 6. **Notification level:** `now` (urgent), `digest` (next briefing), `silent` (recorded only).
+7. **Briefing** (`server/deep/briefing.py`): waiting non-urgent proposals are merged into one list (no model call). It is assembled on request, or when the app is opened after a scheduled hour (`AGENT_BRIEFING_HOURS`, default 8,13,18). Nothing is pushed outside the app. An empty queue stays silent.
+
+Weekly purchases and products marked essential are watched at half the price threshold.
 
 More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
@@ -130,11 +133,11 @@ Method and results: [docs/EVALUATION.md](docs/EVALUATION.md). Records from real 
 - Demo accounts are shared and unauthenticated; agent memory is per account.
 - One server process; approval state is file-based.
 - "Execute" stores a list. No ordering or payment integration.
-- The `digest` level is labelled and stored; no scheduled briefing is sent.
+- The briefing appears inside the app only; there is no push, email or background scheduler.
 
 ## Roadmap
 
-Live price feed for the ledger, a scheduled briefing, real accounts, order hand-off after approval.
+Live price feed for the ledger, briefing delivery outside the app, real accounts, order hand-off after approval.
 
 ## Submission files
 

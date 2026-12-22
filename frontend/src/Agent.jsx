@@ -5,7 +5,7 @@ const userId = new URLSearchParams(location.search).get('user') ?? 'hyewon';
 const STATUS = { ANALYZING: '분석 중', AWAITING_APPROVAL: '승인 대기', RECOMMENDED: '추천 준비됨', NO_ACTION: '개입 안 함', SUPPRESSED: '중복이라 조용히', FAILED: '실패', CORRECTED: '정정' };
 const NOTIFY = { now: '지금 알림', digest: '묶음 브리핑', silent: '조용히 기록' };
 const ACTION = { PENDING: '승인 대기', EDITED: '승인 대기 (수정함)', APPROVED: '승인됨', REJECTED: '거절함', CANCELLED: '취소됨', EXECUTED: '완료', FAILED: '실행 안 함' };
-const EVENT = { price_increase: '가격 상승', price_decrease: '가격 하락', purchase_cycle_due: '살 때가 됨', seasonal_opportunity: '제철', availability_change: '품절', preference_update: '취향 변경', budget_change: '예산 변경', recommendation_resolved: '이미 해결' };
+const EVENT = { price_increase: '가격 상승', price_decrease: '가격 하락', purchase_cycle_due: '살 때가 됨', seasonal_opportunity: '제철', availability_change: '품절', preference_update: '취향 변경', budget_change: '예산 변경', recommendation_resolved: '이미 해결', briefing: '묶음 브리핑' };
 
 function changed(e) {
   if (e.event_type.startsWith('price_')) return `${won(e.previous_value)} → ${won(e.current_value)}`;
@@ -74,6 +74,16 @@ export default function Agent() {
     } catch (e) { setError(e.message); }
     await load(); setBusy('');
   }
+  async function brief() {
+    setBusy('brief'); setError('');
+    try {
+      const res = await postJson('/api/agent/briefing', { sessionId, userId });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error ?? '브리핑을 만들지 못했어요.');
+      setSeen(out.briefing ? out.briefing.summary : out.waiting ? '미뤄 둔 제안이 1건이라 그대로 둡니다.' : '미뤄 둔 것이 없어 조용히 있어요.');
+    } catch (e) { setError(e.message); }
+    await load(); setBusy('');
+  }
   const decide = (action, decision, body = {}) => send(decision, `/api/agent/actions/${action.id}/${decision}`, body);
 
   if (!data) return <main className="agent-page">{error || '불러오는 중…'}</main>;
@@ -88,6 +98,7 @@ export default function Agent() {
         <button disabled={!!busy} onClick={() => check({ simulate: 'price_rise' })}>값이 오른 상태로 확인</button>
       </div>
       {seen && <p role="status">{seen}</p>}
+      <div className="agent-buttons"><button disabled={!!busy} onClick={brief}>묶음 브리핑 만들기</button></div>
       <h2>사건 재생</h2>
       <div className="agent-buttons">
         {data.scenarios.map((s) => <button key={s.id} disabled={!!busy} onClick={() => send(s.id, '/api/agent/replay', { scenario: s.id })}>{s.title}</button>)}

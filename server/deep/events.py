@@ -87,8 +87,11 @@ def unmark(session_id, event):
     memory.update('events.json', {'ids': {}, 'states': {}}, change)
 
 
-def min_change():
-    return float(os.environ.get('EVENT_PRICE_CHANGE', PRICE_RISE_THRESHOLD))
+def min_change(pattern=None, essential=False):
+    """Products bought every week or marked as essential are watched twice as closely."""
+    change = float(os.environ.get('EVENT_PRICE_CHANGE', PRICE_RISE_THRESHOLD))
+    interval = pattern and pattern['expectedIntervalDays']
+    return change / 2 if essential or (interval and interval <= 7) else change
 
 
 def relevance(session_id, event):
@@ -109,8 +112,9 @@ def relevance(session_id, event):
     if event.event_type in PRICE_TYPES:
         rate = (event.current_value - event.previous_value) / event.previous_value
         rose = event.event_type == 'price_increase'
-        if (rate < min_change() - 1e-9) if rose else (rate > -min_change() + 1e-9):
-            return 'NO_ACTION', f'가격 변화 {rate:+.0%}는 알려 드릴 기준({min_change():.0%})보다 작아요.'
+        threshold = min_change(pattern, event.product_id in fb['essentials'])
+        if (rate < threshold - 1e-9) if rose else (rate > -threshold + 1e-9):
+            return 'NO_ACTION', f'가격 변화 {rate:+.0%}는 알려 드릴 기준({threshold:.0%})보다 작아요.'
     if event.event_type in (*PRICE_TYPES, 'purchase_cycle_due', 'availability_change'):
         expected = pattern['expectedIntervalDays']
         if expected and pattern['daysSinceLast'] < expected * 0.5:
