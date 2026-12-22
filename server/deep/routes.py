@@ -10,6 +10,13 @@ from . import actions, pipeline, scenarios, watch
 from .model import has_key, model_name, provider
 
 
+def _named(record):
+    """A record that never reached the model has only the product number; the screen shows its name."""
+    event = record.get('event') or {}
+    product = store.get_product(event.get('product_id'))
+    return {**record, 'event': {**event, 'productName': event.get('productName') or product and product['name']}}
+
+
 def register(app, limit, body_of, valid_session, Fail):
     def who(session_id, user_id):
         if not valid_session(session_id) or not isinstance(user_id, str) or not store.get_persona(user_id):
@@ -24,7 +31,7 @@ def register(app, limit, body_of, valid_session, Fail):
     @app.get('/api/agent/state')
     async def state(sessionId: str = '', userId: str = ''):
         who(sessionId, userId)
-        return {'status': status(), 'scenarios': scenarios.listing(userId), 'executions': pipeline.records(sessionId, userId)}
+        return {'status': status(), 'scenarios': scenarios.listing(userId), 'executions': [_named(r) for r in pipeline.records(sessionId, userId)]}
 
     @app.post('/api/agent/events')
     async def event(request: Request):

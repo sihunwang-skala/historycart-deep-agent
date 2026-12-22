@@ -100,7 +100,7 @@ export default function Agent() {
       {data.executions.map((r) => (
         <article key={r.executionId}>
           <header><b>{EVENT[r.event.event_type]}</b> <span className="agent-badge">{r.action ? ACTION[r.action.status] : STATUS[r.status]}</span><span className="agent-badge">{NOTIFY[r.notify]}</span></header>
-          <p><small>{r.event.product_id ? (r.items[0]?.name ?? r.evidence.find((e) => e.source === 'current_price')?.data.name ?? r.event.product_id) : ''} {changed(r.event)}</small></p>
+          <p><small>{r.event.product_id ? (r.event.productName ?? r.items[0]?.name ?? r.evidence.find((e) => e.source === 'current_price')?.data.name ?? r.event.product_id) : ''} {changed(r.event)}</small></p>
           <p>{r.summary}</p>
           {r.reasons.length > 0 && <ul>{r.reasons.map((x) => <li key={x}>{x}</li>)}</ul>}
           {r.action && <Proposal key={r.action.hash} action={r.action} run={decide} />}

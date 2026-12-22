@@ -256,3 +256,9 @@ def test_a_sold_out_product_is_never_put_in_the_list():
     for item in made['items']:
         chosen = item['alternative'] if item['decision'] == 'SUBSTITUTE' else item['original']
         assert not (item['buyNow'] and chosen['productId'] == product)
+
+
+def test_a_product_in_the_list_never_says_it_was_left_out():
+    from server.deep import draft as drafts
+    made = drafts.build(session(), 'hyewon', [{'originalId': rise()['product_id'], 'quantity': 1, 'reason': '예산 축소로 이번에 제외'}])
+    assert all('제외' not in i['reason'] for i in made['items'] if i['buyNow'])
