@@ -90,9 +90,9 @@ SCENES = [
     ('key_me.jpg', '사용자 정보 12가지 반영', '사용자 정보 12가지를 반영합니다. 가족 인원, 꼭 사는 상품, 안 사는 브랜드, 용량과 가격 취향, 드셔 본 평가까지 기억합니다.'),
     ('scroll_history.jpg', '구매 기록', '약 2년간의 데이터를 활용해 지난 구매를 반영합니다. 날짜별로 언제 무엇을 얼마에 샀는지 확인할 수 있습니다.'),
     ('full_detail.jpg', '그래프로 보는 구매 패턴', '상품을 누르면 마지막 구매일과 평균 구매 주기가 나옵니다. 작년 이맘때 산 날, 달마다 산 횟수를 올해와 작년으로 비교한 그래프, 가격 변화도 나옵니다.'),
-    ('silent.jpg', '평소엔 조용히', '평소에는 상품 18개를 지켜보기만 합니다. 달라진 게 없으면 말을 걸지 않고, 꼭 살 것과 작년에 산 것은 표시해 둡니다.'),
-    ('approval.jpg', '값이 오르면 대안까지', '평소에 사던 제품의 가격이 오르면, 더 저렴한 대체품을 찾아 드립니다. 왕만두가 11,232원에서 14,040원으로 오르자 11,424원짜리 상품을 제안하고, 승인을 기다립니다.'),
-    ('recent.jpg', '이미 샀다면 기다립니다', '알리지 않는 예시도 있습니다. 스팸은 값이 올랐지만 엿새 전에 사셨습니다. 아직 필요 없다고 판단해 알리지 않습니다.'),
+    ('silent.jpg', '평소엔 조용히', '예를 들어, 이 데모에서는 상품 18개를 지켜보고 있습니다. 달라진 게 없으면 말을 걸지 않고, 꼭 살 것과 작년에 산 것은 표시해 둡니다.'),
+    ('approval.jpg', '값이 오르면 대안까지', '평소에 사던 제품의 가격이 오르면, 더 저렴한 대체품을 찾아 드립니다. 예를 들어 왕만두가 11,232원에서 14,040원으로 오르면, 11,424원짜리 상품을 제안하고 승인을 기다립니다.'),
+    ('recent.jpg', '이미 샀다면 기다립니다', '알리지 않는 경우도 있습니다. 예를 들어 스팸 값이 올랐더라도, 마침 엿새 전에 사 두셨다면 아직은 필요 없으시겠죠. 그럴 땐 굳이 알리지 않습니다.'),
     ('budget.jpg', '예산까지 맞춥니다', '예산을 바꾸는 예시입니다. 6만 원에서 3만 원으로 줄이면, 수량을 줄이고 일부는 미뤄 다시 맞춥니다.'),
     ('web_lab.jpg', '운영 콘솔', '운영 콘솔에서는 실행 기록과 사용자, 데이터를 확인하고, 상황을 바꿔 판단을 시험해 볼 수 있습니다.'),
     ('web_bench.jpg', '필요 없는 추천은 하지 않게', '성능 시험을 예로 들면, 가상 가구의 구매 기록으로 시험했을 때 필요 없는 추천은 0퍼센트였습니다.'),
@@ -110,7 +110,7 @@ TOPICS = {
     'scroll_products.jpg': '전체 상품', 'key_me.jpg': '사용자 정보 12가지', 'scroll_history.jpg': '약 2년의 구매 기록',
     'full_detail.jpg': '구매 패턴 그래프', 'silent.jpg': '달라진 게 없으면 조용히', 'approval.jpg': '값이 오르면 대안 제안',
     'recent.jpg': '최근에 샀으면 알리지 않음', 'budget.jpg': '바뀐 예산에 맞춤', 'web_lab.jpg': '운영 콘솔',
-    'web_bench.jpg': '성능 시험', 'console_numbers.jpg': '시험 결과', 'done.jpg': '결정은 사용자가',
+    'web_bench.jpg': '성능 시험', 'console_numbers.jpg': '시험 결과', 'done.jpg': '고민은 덜고, 결정만 하세요',
 }
 
 
@@ -155,6 +155,9 @@ PHONE = {
     **{f'{name}.jpg': [(f'{name}.jpg', TRIM, 'jump')] for name in ('approval', 'recent', 'done')},
     'tools.jpg': [('tools.jpg', TRIM, 'fit')],
 }
+
+
+PHONE['done.jpg'] = PHONE['chat.jpg'][:1]  # end on the main screen only
 
 
 def phone_clip(pages, frame, clip, length, tmp):
@@ -216,6 +219,8 @@ def video(tmp):
                      f'<img src="{view.as_uri()}" style="display:block;width:100%;height:auto;max-height:600px;object-fit:cover;object-position:top"></div>')
         if shot in PHONE:
             shown = '<div style="width:346px;height:656px;border:8px solid #222;border-radius:38px;background:#fff"></div>'
+        if shot == 'done.jpg':
+            css += 'b{font-size:36px}'
         html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div><div class="t"><b>{TOPICS.get(shot, title)}</b></div>', 'utf8')
         chrome(['--window-size=1280,720', f'--screenshot={png}', html.as_uri()])
         # The system voice is used only to measure how long the sentence takes to read.
