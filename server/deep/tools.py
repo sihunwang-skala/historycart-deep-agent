@@ -112,7 +112,7 @@ def make_tools(ctx):
     def find_substitutes(product_id: str) -> list:
         """Cheaper-per-unit products of the same kind that respect this customer's exclusions and past rejections."""
         _need(product_id)
-        rows = drafts.allowed_substitutes(sid, uid, product_id)
+        rows = drafts.allowed_substitutes(sid, uid, product_id, ctx.sold_out)
         return seen('substitutes', [{k: s[k] for k in ('productId', 'name', 'brand', 'price', 'unitPrice', 'estimatedSavingPerPurchase', 'score')} for s in rows])
 
     @tool
@@ -126,7 +126,7 @@ def make_tools(ctx):
     @tool
     def prepare_shopping_list(items: List[Line]) -> dict:
         """Prepare (not buy) the proposed list. Code validates every line and returns what was accepted. Call once, last."""
-        ctx.draft = drafts.build(sid, uid, [i.model_dump() for i in items], requested=ctx.requested, budget=ctx.budget)
+        ctx.draft = drafts.build(sid, uid, [i.model_dump() for i in items], requested=ctx.requested, budget=ctx.budget, sold_out=ctx.sold_out)
         return seen('draft', {'items': [drafts.brief(i) for i in ctx.draft['items']], 'issues': ctx.draft['issues'], 'totalWon': ctx.draft['total'],
                               'budgetWon': ctx.draft['budget'], 'budgetNote': ctx.draft['budgetNote']})
 

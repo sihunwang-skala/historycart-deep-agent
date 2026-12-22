@@ -247,3 +247,12 @@ def test_a_validated_list_survives_an_execution_limit():
     model.steps = model.steps[:3] + [('get_current_price', {'product_id': event['product_id']})]
     record = run(pipeline.handle(sid, event, model=model))
     assert record['limitReached'] and record['status'] == 'AWAITING_APPROVAL' and record['items']
+
+
+def test_a_sold_out_product_is_never_put_in_the_list():
+    from server.deep import draft as drafts
+    product = rise()['product_id']
+    made = drafts.build(session(), 'hyewon', [{'originalId': product, 'quantity': 1}], sold_out=(product,))
+    for item in made['items']:
+        chosen = item['alternative'] if item['decision'] == 'SUBSTITUTE' else item['original']
+        assert not (item['buyNow'] and chosen['productId'] == product)

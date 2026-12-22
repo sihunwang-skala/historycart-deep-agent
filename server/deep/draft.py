@@ -5,9 +5,9 @@ from ..orchestrator.validate import validate_decisions
 from . import memory
 
 
-def allowed_substitutes(session_id, user_id, product_id):
-    rejected = memory.rejected_for(user_id, product_id)
-    return [s for s in store.substitutes(session_id, user_id, product_id) if s['productId'] not in rejected]
+def allowed_substitutes(session_id, user_id, product_id, sold_out=()):
+    out = memory.rejected_for(user_id, product_id) | set(sold_out)
+    return [s for s in store.substitutes(session_id, user_id, product_id) if s['productId'] not in out]
 
 
 def _new_item(product, quantity, reason):
@@ -17,7 +17,7 @@ def _new_item(product, quantity, reason):
             'previousPrice': None, 'priceChangeRate': None, 'lineTotal': product['price'] * quantity, 'saving': None}
 
 
-def build(session_id, user_id, lines, requested=False, budget=None):
+def build(session_id, user_id, lines, requested=False, budget=None, sold_out=()):
     saved = store.get_feedback(session_id, user_id)
     profile = memory.profile(user_id)
     budget = budget or profile['budget']
@@ -42,13 +42,22 @@ def build(session_id, user_id, lines, requested=False, budget=None):
                 issues.append(f"{product['name']}: 구매 이력이 없어 제외")
             continue
         recommended = line.get('recommendedId') or product['id']
+        decision = line.get('decision') or 'KEEP'
+        if product['id'] in sold_out and recommended in (product['id'], *sold_out):
+            others = allowed_substitutes(session_id, user_id, product['id'], sold_out)
+            if others:
+                recommended, decision = others[0]['productId'], 'SUBSTITUTE'
         if recommended in memory.rejected_for(user_id, product['id']):
             issues.append(f"{product['name']}: 거절하신 대체 상품 제외")
             recommended = product['id']
         candidates.append({'productId': product['id'], 'quantity': quantity, 'reason': line.get('reason') or '', 'requested': requested})
-        decisions.append({'originalId': product['id'], 'recommendedId': recommended, 'decision': line.get('decision') or 'KEEP', 'reason': line.get('reason') or ''})
+        decisions.append({'originalId': product['id'], 'recommendedId': recommended, 'decision': decision, 'reason': line.get('reason') or ''})
     checked = validate_decisions(candidates, decisions, session_id, user_id)
     items = [*checked['items'], *extra]
+    for item in items:
+        chosen = item['alternative'] if item['decision'] == 'SUBSTITUTE' else item['original']
+        if chosen['productId'] in sold_out:
+            item.update(buyNow=False, lineTotal=0, saving=None, holdReason='품절이라 담지 않았어요')
     note = None
     if budget:
         essentials = set(saved['essentials'])

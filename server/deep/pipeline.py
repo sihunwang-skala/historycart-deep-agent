@@ -142,6 +142,11 @@ def _question(event):
     return f'A grocery event happened: {facts}. Decide whether this customer needs anything and prepare it.{extra}'
 
 
+def _sold_out(event):
+    gone = event.get('event_type') == 'availability_change' and event.get('current_value') in (False, 0)
+    return (event['product_id'],) if gone and event.get('product_id') else ()
+
+
 def _price_context(event):
     if event.event_type in events.PRICE_TYPES:
         return store.with_simulated_price(event.product_id, event.current_value)
@@ -152,7 +157,7 @@ def _price_context(event):
 def make_analyze(model):
     async def analyze(state, config):
         event, session_id = _event(state), state['session_id']
-        ctx = RunContext(session_id, event.user_id, event=state['event'])
+        ctx = RunContext(session_id, event.user_id, event=state['event'], sold_out=_sold_out(state['event']))
         with _price_context(event):
             agent = build_agent(model or build_model(), ctx)
             out = await agent.ainvoke({'messages': [{'role': 'user', 'content': _question(event)}]}, {**config, 'recursion_limit': 200})
@@ -398,7 +403,7 @@ async def decide(action_id, session_id, user_id, decision, payload_hash=None, qu
                  for i in action['items'] if quantities.get(i['original']['productId'], i['quantity']) > 0 and (i['buyNow'] or i['decision'] == 'SUBSTITUTE')]
         if not lines:
             raise actions.ActionError('남는 상품이 없어요. 거절이나 취소를 눌러 주세요.', 400)
-        draft = drafts.build(session_id, user_id, lines, requested=True)
+        draft = drafts.build(session_id, user_id, lines, requested=True, sold_out=_sold_out(action.get('trigger') or {}))
         actions.move(action_id, 'EDITED', actions.OPEN, items=draft['items'], total=draft['total'], saving=draft['saving'], hash=actions.payload_hash(draft['items']))
     else:
         raise actions.ActionError('알 수 없는 선택이에요.', 400)
