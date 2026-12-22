@@ -6,20 +6,20 @@ Submission for the **2026 LangChain Personal Agent Hackathon**, built on **LangC
 
 **Three rules**
 
-1. **Change, not noise.** Only a new fact that matters to this customer gets attention.
-2. **Ready, not just alerted.** When it speaks, the list, the alternative and the budget check are already done.
-3. **Yours to decide.** Nothing happens without approval, and every step can be checked.
+1. **Change, not noise.** The agent speaks up only when something new matters to this customer.
+2. **Ready, not just alerted.** By the time you hear from it, the list is built, the alternative is found and the budget is checked.
+3. **Yours to decide.** Nothing happens without your approval, and you can inspect every step.
 
 ## Problem and user
 
-**Who:** a working adult who buys the same ready-meals and staples every few weeks and has no time to watch prices (demo persona *hyewon*; four more personas included, all synthetic).
+**Who:** a busy working adult who buys the same ready meals and staples every few weeks and has no time to track prices. The demo follows the persona *hyewon*; four more are included, all synthetic.
 
-**Effort removed:** remembering what is about to run out, noticing that a usual product got more expensive, finding an acceptable alternative, and rebuilding the list when the budget changes.
+**What it takes off your plate:** remembering what is running low, noticing when a usual product gets more expensive, finding an acceptable alternative, and rebuilding the list when the budget changes.
 
 | Before | After |
 |---|---|
-| Open the shop, compare prices, remember what was bought when | A change arrives, the agent checks the records and a list is waiting for one click |
-| Alerts for every promotion | A word only when there is something to decide |
+| You open the shop, compare prices and try to remember what you bought and when | When something changes, the agent checks your records and has a list ready for one-click approval |
+| An alert for every promotion | A message only when there is something to decide |
 
 ## How it works
 
@@ -38,7 +38,7 @@ watch / event ─► ledger + gate (code, no model) ─► Deep Agent (read tool
 6. **Notification level:** `now` (urgent), `digest` (next briefing), `silent` (recorded only).
 7. **Briefing** (`server/deep/briefing.py`): waiting non-urgent proposals are merged into one list (no model call). It is assembled on request, or when the app is opened after a scheduled hour (`AGENT_BRIEFING_HOURS`, default 8,13,18). Nothing is pushed outside the app. An empty queue stays silent.
 
-Weekly purchases and products marked essential are watched at half the price threshold.
+Products you buy weekly or mark as essential are watched more closely: the price threshold is halved. On the watch screen, products marked essential (꼭 사기) and products bought around this time last year (작년 이맘때 구매) are labelled and listed near the top.
 
 More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
@@ -147,4 +147,4 @@ Live price feed for the ledger, briefing delivery outside the app, real accounts
 
 ## Submission files
 
-`submission/description.pdf` (10 pages, Korean) and `submission/demo.mp4` (silent; script in `docs/NARRATION.md`), rebuilt with `python -m scripts.make_submission` from the screenshots in `docs/screens/`.
+`submission/description.pdf` (10 pages, Korean) and `submission/demo.mp4` (the submitted copy has a synthesized Korean voice-over; script in `docs/NARRATION.md`). `python -m scripts.make_submission` rebuilds the PDF and a silent version of the video from the screenshots in `docs/screens/`.
