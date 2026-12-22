@@ -81,7 +81,7 @@ def pages():
 
 SCENES = [
     ('chat.jpg', '장보기, 매번 처음부터 하지 않도록', '장 보러 갈 때마다, 뭘 사야 하는지 다시 떠올리게 되시죠? 히스토리카트가 구매 이력을 기억해 두었다가, 다음 장보기를 먼저 챙겨 드립니다.'),
-    ('scroll_ideas.jpg', '66가지 장보기 기능', '부탁할 수 있는 일도 예순여섯 가지나 돼요. 절약부터 가격 확인, 가족 식단까지, 말 한마디면 됩니다.'),
+    ('scroll_ideas.jpg', '66가지 장보기 기능', '부탁할 수 있는 기능은 정확히 66가지이고, 모두 말 한마디로 실행됩니다. 12가지 장보기 챙김과 6가지 목록 관리, 11가지 절약 방법에 5가지 가격 확인 방법까지, 필요한 걸 골라 부탁하시면 돼요.'),
     ('full_run.jpg', '하나 실행해 보면', '예를 들어 "이번 주 장보기 준비해 줘" 하고 말하면, 살 때가 된 상품을 골라 예산 60,000원 안에서 장바구니를 채워 드려요.'),
     ('console_feat1.jpg', '챙기고 준비하기', '장바구니만 채우는 게 아니에요. 곧 떨어질 것을 알려 드리고, 계절 상품과 손님 맞이 준비까지 챙깁니다.'),
     ('console_feat2.jpg', '생활에 맞추기', '장보기를 캘린더에 넣거나, 영양 정보를 확인하거나, 식비를 줄일 방법도 고를 수 있고요.'),
@@ -94,7 +94,7 @@ SCENES = [
     ('approval.jpg', '값이 오르면 대안까지', '그러다 평소에 사던 제품의 가격이 오르면, 더 저렴한 대체품을 찾아 드립니다. 예를 들어 왕만두가 11,232원에서 14,040원으로 올랐다면, 11,424원짜리 상품을 보여 드리고 승인을 기다려요.'),
     ('recent.jpg', '이미 샀다면 기다립니다', '물론 값이 올랐다고 다 알리지는 않습니다. 예를 들어 스팸 값이 올랐더라도, 마침 엿새 전에 사 두셨다면 아직은 필요 없으시겠죠.'),
     ('budget.jpg', '예산까지 맞춥니다', '사정이 바뀌어도 괜찮아요. 예를 들어 예산을 6만 원에서 3만 원으로 줄이면, 수량을 줄이고 일부는 미뤄서 다시 맞춰 드립니다.'),
-    ('web_lab.jpg', '운영 콘솔', '이런 판단 과정은 운영 콘솔에서 확인하고, 상황을 바꿔 가며 시험해 볼 수도 있어요.'),
+    ('web_lab.jpg', '운영 콘솔', '이런 판단 과정은 운영 콘솔에서 모두 확인할 수 있습니다. 실행 현황과 기록, 데이터와 도구 상태, 사용자 정보까지 살펴보고, 상황을 바꿔 가며 시험해 볼 수도 있어요.'),
     ('web_bench.jpg', '필요 없는 추천은 하지 않게', '성능도 확인해 봤는데요, 예를 들어 가상 가구의 구매 기록으로 시험했을 때, 필요 없는 추천은 0퍼센트였습니다.'),
     ('console_numbers.jpg', '한눈에 보는 히스토리카트', '135가지 상황 시험도 모두 통과했고, 승인 전에 실행된 일은 한 건도 없었어요.'),
     ('done.jpg', '고민은 덜고, 결정만 하세요', '고민은 덜고, 결정만 하세요. 히스토리카트였습니다.'),
@@ -157,7 +157,7 @@ PHONE = {
 }
 
 
-PHONE['done.jpg'] = PHONE['chat.jpg'][:1]  # end on the main screen only
+PHONE['done.jpg'] = PHONE['chat.jpg'][1:2]  # end on the main screen with the cart filled
 
 
 def phone_clip(pages, frame, clip, length, tmp):
@@ -224,11 +224,11 @@ def video(tmp):
         topic = TOPICS.get(shot, title)
         words = f'<div class="t"><b>{topic}</b></div>'
         if shot in PHONE:  # the sides of the phone carry the name and what this screen is
-            side = 'position:absolute;top:0;width:430px;height:676px;display:flex;flex-direction:column;justify-content:center;word-break:keep-all'
-            words = (f'<div style="{side};left:20px;align-items:flex-end;text-align:right">'
+            side = 'position:absolute;top:0;width:467px;height:676px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;word-break:keep-all'
+            words = (f'<div style="{side};left:0">'
                      '<strong style="font-size:52px;color:#b33a7a;letter-spacing:-1px">HistoryCart</strong>'
                      '<em style="font-style:normal;font-size:20px;color:#666;margin-top:8px">장보기를 먼저 챙기는 AI Agent</em></div>'
-                     f'<div style="{side};left:850px;width:400px;align-items:flex-start">'
+                     f'<div style="{side};left:813px">'
                      f'<b style="font-size:36px;line-height:1.35">{topic.replace(", ", ",<br>")}</b></div>')
         html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div>{words}', 'utf8')
         chrome(['--window-size=1280,720', f'--screenshot={png}', html.as_uri()])
@@ -244,7 +244,7 @@ def video(tmp):
                             '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(clip)], check=True)
         if shot == 'web_lab.jpg':
             frame_html = html.read_text('utf8')
-            page_turns(['web_trace.jpg', 'web_users.jpg', 'web_data.jpg', 'web_lab.jpg'],
+            page_turns(['web_overview.jpg', 'web_trace.jpg', 'web_data.jpg', 'web_registry.jpg', 'web_coverage.jpg', 'web_tools.jpg', 'web_users.jpg', 'web_lab.jpg'],
                        lambda page: frame_html.replace(view.as_uri(), page.as_uri()), clip, length, tmp)
         script.append(f'| {int(clock // 60)}:{int(clock % 60):02d} | {title} | {text} |')
         clock += length
