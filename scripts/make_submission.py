@@ -87,7 +87,7 @@ SCENES = [
     ('console_feat3.jpg', '가격과 식단', '더 싼 상품을 찾아 주고, 입맛이 다른 가족의 식단을 맞추고, 값이 부담될 땐 다른 상품을 권합니다.'),
     ('scroll_products.jpg', '전체 상품', '전체 상품은 2,467개입니다. 나에게 맞는 순서로 정렬되고, 언제 샀는지와 곧 떨어지는지가 함께 보입니다.'),
     ('key_me.jpg', '사용자 정보 12가지 반영', '사용자 정보 12가지를 반영합니다. 가족 인원, 꼭 사는 상품, 안 사는 브랜드, 용량과 가격 취향, 드셔 본 평가까지 기억합니다.'),
-    ('scroll_history.jpg', '구매 기록', '2년 치 데이터를 활용해 지난 구매를 반영합니다. 장을 본 날이 519일이고, 날짜별로 언제 무엇을 얼마에 샀는지 확인할 수 있습니다.'),
+    ('scroll_history.jpg', '구매 기록', '약 2년간의 데이터를 활용해 지난 구매를 반영합니다. 날짜별로 언제 무엇을 얼마에 샀는지 확인할 수 있습니다.'),
     ('full_detail.jpg', '그래프로 보는 구매 패턴', '상품을 누르면 마지막 구매일과 평균 구매 주기가 나옵니다. 작년 이맘때 산 날, 달마다 산 횟수를 올해와 작년으로 비교한 그래프, 가격 변화도 나옵니다.'),
     ('silent.jpg', '평소엔 조용히', '평소에는 상품 18개를 지켜보기만 합니다. 달라진 게 없으면 말을 걸지 않고, 꼭 살 것과 작년에 산 것은 표시해 둡니다.'),
     ('approval.jpg', '값이 오르면 대안까지', '값이 오른 경우를 예로 들겠습니다. 왕만두가 11,232원에서 14,040원으로 오르면 먼저 알려 줍니다. 11,424원짜리 대체 상품을 찾아 바꿀지 묻고, 승인을 기다립니다.'),
@@ -103,7 +103,7 @@ SCENES = [
 
 # Extra seconds on screens that need time to be read or scrolled.
 HOLD: dict[str, float] = {}
-KEYWORDS = {'chat.jpg': '대화 · 장바구니 · 가격 알림 · 지켜보기 · 구매 패턴', 'console_feat1.jpg': '떨어질 것 · 계절 상품 · 손님 준비 (예시 답)', 'console_feat2.jpg': '캘린더 · 영양 정보 · 식비 줄이기 (예시 답)', 'console_feat3.jpg': '더 싼 상품 · 가족 식단 · 오른 값 대안 (예시 답)', 'scroll_ideas.jpg': '66가지 기능', 'full_run.jpg': '이번 주 장보기 챙기기', 'scroll_products.jpg': '상품 2,467개', 'key_me.jpg': '내 정보와 내가 정한 기준', 'scroll_history.jpg': '구매 기록', 'full_detail.jpg': '작년 비교 그래프', 'silent.jpg': '지켜보는 상품', 'approval.jpg': '11,232원 → 14,040원 · 대안 11,424원', 'tools.jpg': '딥 에이전트 도구 호출', 'recent.jpg': '6일 전 구매 → 알리지 않음', 'budget.jpg': '6만 원 → 3만 원', 'rejected.jpg': '거절 · 중복 알림 없음', 'console_overview.jpg': '요청과 처리 상태', 'console_lab.jpg': '상황별 판단 시험', 'console_data.jpg': '가격 조사 27만여 건', 'bench.jpg': '불필요 추천 0% · 정밀도 65.6%', 'console_numbers.jpg': '135/135 통과', 'done.jpg': '결정은 사용자가'}
+KEYWORDS = {'chat.jpg': '대화 · 장바구니 · 가격 알림 · 지켜보기 · 구매 패턴', 'console_feat1.jpg': '떨어질 것 · 계절 상품 · 손님 준비', 'console_feat2.jpg': '캘린더 · 영양 정보 · 식비 줄이기', 'console_feat3.jpg': '더 싼 상품 · 가족 식단 · 오른 값 대안', 'scroll_ideas.jpg': '66가지 기능', 'full_run.jpg': '이번 주 장보기 챙기기', 'scroll_products.jpg': '상품 2,467개', 'key_me.jpg': '내 정보와 내가 정한 기준', 'scroll_history.jpg': '약 2년간의 날짜별 기록', 'full_detail.jpg': '작년 비교 그래프', 'silent.jpg': '지켜보는 상품', 'approval.jpg': '11,232원 → 14,040원 · 대안 11,424원', 'tools.jpg': '딥 에이전트 도구 호출', 'recent.jpg': '6일 전 구매 → 알리지 않음', 'budget.jpg': '6만 원 → 3만 원', 'rejected.jpg': '거절 · 중복 알림 없음', 'console_overview.jpg': '요청과 처리 상태', 'console_lab.jpg': '상황별 판단 시험', 'console_data.jpg': '가격 조사 27만여 건', 'bench.jpg': '불필요 추천 0% · 정밀도 65.6%', 'console_numbers.jpg': '135/135 통과', 'done.jpg': '결정은 사용자가'}
 
 
 def chrome(args):
@@ -122,23 +122,51 @@ def pdf(tmp):
     chrome(['--no-pdf-header-footer', f'--print-to-pdf={OUT / "description.pdf"}', html.as_uri()])
 
 
-def slideshow(frame, clip, length, tmp):
-    """The opening: chat, cart, price alert, watching and buying pattern pass through one phone."""
-    screens = [('chat.jpg', 'crop=606:1290:72:66'), ('cart.jpg', 'crop=606:1290:72:66'), ('approval.jpg', 'crop=iw-90:ih:45:0'),
-               ('silent.jpg', 'crop=iw-90:ih:45:0'), ('full_detail.jpg', 'null')]
-    each, inputs, graph = length / len(screens), [], []
-    for i, (shot, trim) in enumerate(screens):
-        still = tmp / f'slide{i}.png'
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(ROOT / 'docs' / 'screens' / shot), '-vf',
-                        f"{trim},scale=246:-2,crop=246:'min(ih,520)':0:0,pad=246:520:0:0:white,setsar=1", '-frames:v', '1', str(still)], check=True)
-        inputs += ['-loop', '1', '-framerate', '30', '-t', f'{each + 0.4:.2f}', '-i', str(still)]
-    last = '0'
-    for i in range(1, len(screens)):
-        graph.append(f'[{last}][{i}]xfade=transition=slideleft:duration=0.4:offset={i * each:.2f}[x{i}]')
+# Every customer screen is shown in one phone. Each page is (screenshot, crop to 660 wide, may it scroll).
+WIDE, TALL = 330, 640
+TRIM = 'crop=iw-90:ih:45:0'
+CHAT = 'crop=606:1290:72:66'
+
+
+def popup(n):
+    return f'crop=iw/3-30:ih:{n}*iw/3:0'
+
+
+PHONE = {
+    'chat.jpg': [('chat.jpg', CHAT, False), ('cart.jpg', CHAT, False), ('approval.jpg', TRIM, False), ('silent.jpg', TRIM, False), ('full_detail.jpg', 'null', False)],
+    'scroll_ideas.jpg': [('full_ideas.jpg', 'null', True)],
+    'full_run.jpg': [('full_run.jpg', 'null', True)],
+    **{f'console_feat{k}.jpg': [(f'console_feat{k}.jpg', popup(n), False) for n in range(3)] for k in (1, 2, 3)},
+    'scroll_products.jpg': [('full_products.jpg', 'null', True)],
+    'key_me.jpg': [('full_me.jpg', 'crop=660:ih-1185:0:1185', False)],
+    'scroll_history.jpg': [('full_history.jpg', 'crop=660:ih-720:0:720', True)],
+    'full_detail.jpg': [('full_detail.jpg', 'null', True)],
+    **{f'{name}.jpg': [(f'{name}.jpg', TRIM, True)] for name in ('silent', 'approval', 'recent', 'budget', 'done')},
+    'tools.jpg': [('tools.jpg', TRIM, False)],
+}
+
+
+def phone_clip(pages, frame, clip, length, tmp):
+    each, inputs, graph = length / len(pages), [], []
+    for i, (name, trim, scrolls) in enumerate(pages):
+        still = tmp / f'page{i}.png'
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(ROOT / 'docs' / 'screens' / name), '-vf',
+                        f"{trim},scale={WIDE}:-2,pad={WIDE}:'max(ih,{TALL})':0:'(oh-ih)/2':white,setsar=1", '-frames:v', '1', str(still)], check=True)
+        inputs += ['-loop', '1', '-framerate', '30', '-t', f'{each + 0.5:.2f}', '-i', str(still)]
+        # A slow glide, at most 100 pixels a second, after a moment at the top.
+        far = 100 * max(each - 2.2, 0) if scrolls else 0
+        graph.append(f"[{i}]crop={WIDE}:{TALL}:0:'min(ih-{TALL},{far:.0f})*clip((t-1.2)/{max(each - 2.2, 1):.2f},0,1)',format=yuv420p[p{i}]")
+    last = 'p0'
+    for i in range(1, len(pages)):
+        graph.append(f'[{last}][p{i}]xfade=transition=slideleft:duration=0.4:offset={i * each:.2f}[x{i}]')
         last = f'x{i}'
-    graph.append(f'[{len(screens)}][{last}]overlay=517:70')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-loop', '1', '-framerate', '30', '-i', str(frame), '-filter_complex', ';'.join(graph),
-                    '-t', f'{length:.2f}', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(clip)], check=True)
+    mask = tmp / 'phone-mask.png'
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', f'color=black:s={WIDE}x{TALL}', '-vf',
+                    "format=gray,geq=lum='if(lte(hypot(max(max(30-X,X-(W-1-30)),0),max(max(30-Y,Y-(H-1-30)),0)),30),255,0)'", '-frames:v', '1', str(mask)], check=True)
+    n = len(pages)
+    graph.append(f'[{last}]format=rgba[s];[{n + 1}]format=gray[m];[s][m]alphamerge[r];[{n}][r]overlay=475:10')
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-loop', '1', '-framerate', '30', '-i', str(frame), '-loop', '1', '-framerate', '30', '-i', str(mask),
+                    '-filter_complex', ';'.join(graph), '-t', f'{length:.2f}', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(clip)], check=True)
 
 
 def video(tmp):
@@ -146,20 +174,12 @@ def video(tmp):
     parts, script, clock = [], ['# Narration (record over submission/demo.mp4)', '', '| Time | Scene | Say |', '|---|---|---|'], 0.0
     for n, (shot, title, text) in enumerate(SCENES):
         # The screen is large and the words are few: the presenter says the sentences.
-        src, view = ROOT / 'docs' / 'screens' / shot, tmp / f'{n}-view.png'
-        size = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', str(src)], capture_output=True, text=True, check=True).stdout
-        w, h = map(int, size.strip().split(','))
-        roll = shot.startswith('scroll_')  # columns that glide slowly upwards
-        phone = h > w * 1.5 and shot != 'chat.jpg' and not roll
-        trim = 'crop=606:1290:72:66' if shot in ('chat.jpg', 'history.jpg', 'cart.jpg', 'ideas.jpg') else 'crop=iw-90:ih:45:0'
-        # One phone screen, shown wide and scrolled from top to bottom.
-        graph = (f'[0]scale=560:-2' if shot.startswith('full_') else f'[0]{trim},scale=560:-2') if phone else '[0]crop=606:1290:72:66' if shot == 'chat.jpg' else '[0]null'
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(src), '-filter_complex', graph, '-frames:v', '1', str(view)], check=True)
+        view = ROOT / 'docs' / 'screens' / shot
         css = STYLE + 'body{width:1280px;height:720px;background:#f8f8f6;margin:0;overflow:hidden}.s{width:1280px;height:660px;display:flex;align-items:center;justify-content:center}.s img{width:1260px;height:650px;object-fit:contain}.t{height:60px;display:flex;align-items:center;justify-content:center;gap:14px}b{font-size:24px;color:#b33a7a}span{font-size:20px;color:#555}'
         html, png, voice, clip = tmp / f'{n}.html', tmp / f'{n}.png', tmp / f'{n}.aiff', tmp / f'{n}.mp4'
-        shown = '' if phone or roll else f'<img src="{view.as_uri()}">'
-        if shot == 'chat.jpg':  # an empty phone; the screens slide through it
-            shown = '<div style="width:270px;height:560px;border:12px solid #222;border-radius:40px;background:#fff"></div>'
+        shown = f'<img src="{view.as_uri()}">'
+        if shot in PHONE:
+            shown = '<div style="width:346px;height:656px;border:8px solid #222;border-radius:38px;background:#fff"></div>'
         html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div><div class="t"><b>{title}</b><span>{KEYWORDS.get(shot, "")}</span></div>', 'utf8')
         chrome(['--window-size=1280,720', f'--screenshot={png}', html.as_uri()])
         # The system voice is used only to measure how long the sentence takes to read.
@@ -167,20 +187,11 @@ def video(tmp):
         length = seconds(voice) + 0.6 + HOLD.get(shot, 0)
         if os.environ.get('SCENE_SECONDS'):  # lengths measured from a recorded voice-over
             length = json.loads(Path(os.environ['SCENE_SECONDS']).read_text())[n]
-        move = f"[1]crop=560:'min(ih,650)':0:'(ih-oh)*clip((t-1.5)/{max(length - 3, 1):.2f},0,1)'[m];[0][m]overlay=360:5" if phone else '[0]null'
-        tall = phone and int(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=height', '-of', 'csv=p=0', str(view)], capture_output=True, text=True, check=True).stdout.strip().rstrip(',')) > 2500
-        if tall:  # too long to scroll through: stop at a few places, drift slowly, then move on
-            stops = 4 if shot in ('scroll_ideas.jpg', 'scroll_products.jpg') else 3
-            each = length / stops
-            k = f'min(floor(t/{each:.3f}),{stops - 1})'
-            move = f"[1]crop=560:650:0:'{k}*(ih-oh-240)/{stops - 1}+240*clip((t-{k}*{each:.3f}-1.2)/{each - 1.4:.3f},0,1)'[m];[0][m]overlay=360:5"
-        inputs = ['-loop', '1', '-framerate', '30', '-i', str(png)] + (['-loop', '1', '-framerate', '30', '-i', str(view)] if phone else [])
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', move, '-t', f'{length:.2f}', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(clip)], check=True)
-        if roll:
-            move = f"[0][1]overlay={(1280 - w) // 2}:'5-(overlay_h-650)*clip((t-1.5)/{max(length - 2.8, 1):.2f},0,1)'[o];[2]crop=1280:60:0:660[bar];[o][bar]overlay=0:660"
-            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-framerate', '30', '-i', str(png), '-loop', '1', '-framerate', '30', '-i', str(view), '-loop', '1', '-framerate', '30', '-i', str(png), '-filter_complex', move, '-t', f'{length:.2f}', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(clip)], check=True)
-        if shot == 'chat.jpg':
-            slideshow(png, clip, length, tmp)
+        if shot in PHONE:
+            phone_clip(PHONE[shot], png, clip, length, tmp)
+        else:
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-framerate', '30', '-i', str(png), '-t', f'{length:.2f}', '-r', '30',
+                            '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(clip)], check=True)
         script.append(f'| {int(clock // 60)}:{int(clock % 60):02d} | {title} | {text} |')
         clock += length
         parts.append(clip)
