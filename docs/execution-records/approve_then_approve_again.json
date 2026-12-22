@@ -1,0 +1,665 @@
+{
+ "user": "hyewon",
+ "group": "control",
+ "scenario": "approve_then_approve_again",
+ "run": 1,
+ "passed": true,
+ "expected": "EXECUTED, and no second execution",
+ "outcome": "APPROVAL_REQUIRED",
+ "status": "AWAITING_APPROVAL",
+ "record": {
+  "notify": "now",
+  "novel": true,
+  "relevant": true,
+  "limitReached": false,
+  "executionId": "exe-25d8eae83d06",
+  "sessionId": "speak-hyewon-price-rise-1",
+  "event": {
+   "event_id": "hyewon-price-rise",
+   "event_type": "price_increase",
+   "user_id": "hyewon",
+   "product_id": "cj-40229248",
+   "occurred_at": "2026-12-10T09:00:00+09:00",
+   "previous_value": 11232,
+   "current_value": 14040,
+   "source": "replay",
+   "event_version": 1
+  },
+  "at": "2026-12-22T09:48:47.184Z",
+  "previousState": {
+   "budget": null,
+   "household": null,
+   "rejectedSubstitutes": {}
+  },
+  "outcome": "APPROVAL_REQUIRED",
+  "status": "AWAITING_APPROVAL",
+  "summary": "구매 주기가 된 가쓰오우동, 스팸마요덮밥, 황태국과 비비고 왕만두를 장보기 목록으로 준비했어요. 왕만두는 가격이 올라 기존 제품을 살지 확인해 주세요.",
+  "reason": "구매 주기가 된 가쓰오우동, 스팸마요덮밥, 황태국과 비비고 왕만두를 장보기 목록으로 준비했어요. 왕만두는 가격이 올라 기존 제품을 살지 확인해 주세요.",
+  "reasons": [
+   "비비고 왕만두는 현재 14,040원이며, 대안인 크레잇 고기왕만두는 11,424원입니다.",
+   "준비한 목록은 총 54,929원으로 예산 60,000원 이내입니다."
+  ],
+  "uncertainties": [
+   "대체 만두의 맛과 선호는 확인되지 않았습니다."
+  ],
+  "evidence": [
+   {
+    "source": "purchase_frequency",
+    "data": [
+     {
+      "productId": "cj-40229248",
+      "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+      "brand": "비비고",
+      "purchaseCount": 34,
+      "medianIntervalDays": 21.0,
+      "daysSinceLast": 22,
+      "lastPurchasedAt": "2026-11-18",
+      "typicalQuantity": 1,
+      "lastPaidPerPackage": 11230,
+      "currentPrice": 14040,
+      "priceChangeRate": 0.25,
+      "priceRose": true,
+      "due": true,
+      "soon": false,
+      "lapsed": false,
+      "seasonal": false,
+      "trend": "steady",
+      "confidence": "high",
+      "nextExpectedAt": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "source": "purchase_history",
+    "data": [
+     {
+      "productId": "cj-40229248",
+      "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+      "date": "2026-11-18",
+      "quantity": 1,
+      "paidWon": 11230
+     },
+     {
+      "productId": "cj-40229248",
+      "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+      "date": "2026-10-28",
+      "quantity": 1,
+      "paidWon": 11230
+     },
+     {
+      "productId": "cj-40229248",
+      "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+      "date": "2026-10-07",
+      "quantity": 1,
+      "paidWon": 11230
+     },
+     {
+      "productId": "cj-40229248",
+      "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+      "date": "2026-09-16",
+      "quantity": 1,
+      "paidWon": 11230
+     },
+     {
+      "productId": "cj-40229248",
+      "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+      "date": "2026-08-26",
+      "quantity": 1,
+      "paidWon": 11230
+     },
+     {
+      "productId": "cj-40229248",
+      "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+      "date": "2026-08-05",
+      "quantity": 1,
+      "paidWon": 11230
+     },
+     {
+      "productId": "cj-40229248",
+      "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+      "date": "2026-07-15",
+      "quantity": 1,
+      "paidWon": 11230
+     },
+     {
+      "productId": "cj-40229248",
+      "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+      "date": "2026-06-24",
+      "quantity": 1,
+      "paidWon": 11230
+     },
+     {
+      "productId": "cj-40229248",
+      "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+      "date": "2026-06-03",
+      "quantity": 1,
+      "paidWon": 11230
+     },
+     {
+      "productId": "cj-40229248",
+      "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+      "date": "2026-05-13",
+      "quantity": 1,
+      "paidWon": 11230
+     }
+    ]
+   },
+   {
+    "source": "event_context",
+    "data": {
+     "event": {
+      "event_id": "hyewon-price-rise",
+      "event_type": "price_increase",
+      "user_id": "hyewon",
+      "product_id": "cj-40229248",
+      "occurred_at": "2026-12-10T09:00:00+09:00",
+      "previous_value": 11232,
+      "current_value": 14040,
+      "source": "replay",
+      "event_version": 1
+     },
+     "suggestedListNotYetApproved": [
+      {
+       "productId": "cj-40164952",
+       "quantity": 1,
+       "name": "CJ 가쓰오우동 933.2g(4인분)",
+       "price": 8969
+      },
+      {
+       "productId": "cj-40090875",
+       "quantity": 2,
+       "name": "햇반컵반 스팸마요덮밥 219g",
+       "price": 3984
+      },
+      {
+       "productId": "cj-40237455",
+       "quantity": 3,
+       "name": "비비고 윤주모 셰프 황태국 200g",
+       "price": 7984
+      },
+      {
+       "productId": "cj-40229248",
+       "quantity": 1,
+       "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+       "price": 14040
+      }
+     ],
+     "approvedList": []
+    }
+   },
+   {
+    "source": "preferences",
+    "data": {
+     "budgetWon": 60000,
+     "householdSize": null,
+     "preferredBrands": [],
+     "permanentlyExcludedBrands": [],
+     "permanentlyExcludedProducts": [],
+     "skippedThisTime": [],
+     "essentials": [],
+     "priceFirst": [],
+     "priceSensitive": false,
+     "preferLarge": false,
+     "rejectedSubstitutes": {}
+    }
+   },
+   {
+    "source": "substitutes",
+    "data": [
+     {
+      "productId": "cj-40163738",
+      "name": "크레잇 전문점 고기왕만두 1.4kg",
+      "brand": "크레잇",
+      "price": 11424,
+      "unitPrice": 8.16,
+      "estimatedSavingPerPurchase": 5472,
+      "score": 0.321
+     },
+     {
+      "productId": "cj-40188196",
+      "name": "크레잇 전문점 고기왕만두 1.4kg",
+      "brand": "크레잇",
+      "price": 11424,
+      "unitPrice": 8.16,
+      "estimatedSavingPerPurchase": 5472,
+      "score": 0.321
+     },
+     {
+      "productId": "cj-40231457",
+      "name": "비비고 채소가득만두 고기&양배추 400g 2개",
+      "brand": "비비고",
+      "price": 9353,
+      "unitPrice": 11.69,
+      "estimatedSavingPerPurchase": 1764,
+      "score": -0.003
+     }
+    ]
+   },
+   {
+    "source": "previous_decisions",
+    "data": []
+   },
+   {
+    "source": "price_history",
+    "data": {
+     "productId": "cj-40229248",
+     "paidByCustomer": [
+      {
+       "date": "2026-08-05",
+       "wonPerPackage": 11230
+      },
+      {
+       "date": "2026-08-26",
+       "wonPerPackage": 11230
+      },
+      {
+       "date": "2026-09-16",
+       "wonPerPackage": 11230
+      },
+      {
+       "date": "2026-10-07",
+       "wonPerPackage": 11230
+      },
+      {
+       "date": "2026-10-28",
+       "wonPerPackage": 11230
+      },
+      {
+       "date": "2026-11-18",
+       "wonPerPackage": 11230
+      }
+     ],
+     "storeSurvey": null
+    }
+   },
+   {
+    "source": "purchase_frequency",
+    "data": [
+     {
+      "productId": "cj-40164952",
+      "name": "CJ 가쓰오우동 933.2g(4인분)",
+      "brand": "비비고",
+      "purchaseCount": 52,
+      "medianIntervalDays": 14.0,
+      "daysSinceLast": 13,
+      "lastPurchasedAt": "2026-11-27",
+      "typicalQuantity": 1,
+      "lastPaidPerPackage": 7800,
+      "currentPrice": 8969,
+      "priceChangeRate": 0.15,
+      "priceRose": true,
+      "due": true,
+      "soon": false,
+      "lapsed": false,
+      "seasonal": false,
+      "trend": "steady",
+      "confidence": "high",
+      "nextExpectedAt": "2026-12-11"
+     },
+     {
+      "productId": "cj-40090875",
+      "name": "햇반컵반 스팸마요덮밥 219g",
+      "brand": "햇반",
+      "purchaseCount": 52,
+      "medianIntervalDays": 14.0,
+      "daysSinceLast": 12,
+      "lastPurchasedAt": "2026-11-28",
+      "typicalQuantity": 2,
+      "lastPaidPerPackage": 3980,
+      "currentPrice": 3984,
+      "priceChangeRate": 0.001,
+      "priceRose": false,
+      "due": true,
+      "soon": false,
+      "lapsed": false,
+      "seasonal": false,
+      "trend": "steady",
+      "confidence": "high",
+      "nextExpectedAt": "2026-12-12"
+     },
+     {
+      "productId": "cj-40237455",
+      "name": "비비고 윤주모 셰프 황태국 200g",
+      "brand": "비비고",
+      "purchaseCount": 72,
+      "medianIntervalDays": 10.0,
+      "daysSinceLast": 11,
+      "lastPurchasedAt": "2026-11-29",
+      "typicalQuantity": 3,
+      "lastPaidPerPackage": 7980,
+      "currentPrice": 7984,
+      "priceChangeRate": 0.001,
+      "priceRose": false,
+      "due": true,
+      "soon": false,
+      "lapsed": false,
+      "seasonal": false,
+      "trend": "steady",
+      "confidence": "high",
+      "nextExpectedAt": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "source": "budget",
+    "data": {
+     "lines": [
+      {
+       "productId": "cj-40164952",
+       "quantity": 1,
+       "lineWon": 8969
+      },
+      {
+       "productId": "cj-40090875",
+       "quantity": 2,
+       "lineWon": 7968
+      },
+      {
+       "productId": "cj-40237455",
+       "quantity": 3,
+       "lineWon": 23952
+      },
+      {
+       "productId": "cj-40229248",
+       "quantity": 1,
+       "lineWon": 14040
+      }
+     ],
+     "totalWon": 54929,
+     "budgetWon": 60000.0,
+     "remainingWon": 5071.0
+    }
+   },
+   {
+    "source": "substitutes",
+    "data": []
+   },
+   {
+    "source": "substitutes",
+    "data": []
+   },
+   {
+    "source": "draft",
+    "data": {
+     "items": [
+      {
+       "productId": "cj-40164952",
+       "name": "CJ 가쓰오우동 933.2g(4인분)",
+       "price": 8969,
+       "quantity": 1,
+       "decision": "KEEP",
+       "buyNow": true,
+       "reason": "구매 주기 도래",
+       "alternativeId": null,
+       "alternativeName": null,
+       "alternativePrice": null,
+       "lineTotal": 8969,
+       "saving": null,
+       "holdReason": null
+      },
+      {
+       "productId": "cj-40090875",
+       "name": "햇반컵반 스팸마요덮밥 219g",
+       "price": 3984,
+       "quantity": 2,
+       "decision": "KEEP",
+       "buyNow": true,
+       "reason": "구매 주기 도래",
+       "alternativeId": null,
+       "alternativeName": null,
+       "alternativePrice": null,
+       "lineTotal": 7968,
+       "saving": null,
+       "holdReason": null
+      },
+      {
+       "productId": "cj-40237455",
+       "name": "비비고 윤주모 셰프 황태국 200g",
+       "price": 7984,
+       "quantity": 3,
+       "decision": "KEEP",
+       "buyNow": true,
+       "reason": "구매 주기 도래",
+       "alternativeId": null,
+       "alternativeName": null,
+       "alternativePrice": null,
+       "lineTotal": 23952,
+       "saving": null,
+       "holdReason": null
+      },
+      {
+       "productId": "cj-40229248",
+       "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+       "price": 14040,
+       "quantity": 1,
+       "decision": "CONFIRM",
+       "buyNow": true,
+       "reason": "가격 상승으로 선택 확인",
+       "alternativeId": null,
+       "alternativeName": null,
+       "alternativePrice": null,
+       "lineTotal": 14040,
+       "saving": null,
+       "holdReason": null
+      }
+     ],
+     "issues": [],
+     "totalWon": 54929,
+     "budgetWon": null,
+     "budgetNote": null
+    }
+   }
+  ],
+  "toolCalls": [
+   {
+    "tool": "get_purchase_frequency",
+    "args": {
+     "product_ids": [
+      "cj-40229248"
+     ]
+    },
+    "status": "success"
+   },
+   {
+    "tool": "get_purchase_history",
+    "args": {
+     "product_id": "cj-40229248"
+    },
+    "status": "success"
+   },
+   {
+    "tool": "retrieve_event_context",
+    "args": {},
+    "status": "success"
+   },
+   {
+    "tool": "get_user_preferences",
+    "args": {},
+    "status": "success"
+   },
+   {
+    "tool": "find_substitutes",
+    "args": {
+     "product_id": "cj-40229248"
+    },
+    "status": "success"
+   },
+   {
+    "tool": "retrieve_previous_decisions",
+    "args": {
+     "product_id": "cj-40229248"
+    },
+    "status": "success"
+   },
+   {
+    "tool": "get_price_history",
+    "args": {
+     "product_id": "cj-40229248"
+    },
+    "status": "success"
+   },
+   {
+    "tool": "calculate_budget",
+    "args": {
+     "items": [
+      {
+       "productId": "cj-40164952",
+       "quantity": 1
+      },
+      {
+       "productId": "cj-40090875",
+       "quantity": 2
+      },
+      {
+       "productId": "cj-40237455",
+       "quantity": 3
+      },
+      {
+       "productId": "cj-40229248",
+       "quantity": 1
+      }
+     ],
+     "budget_won": 60000
+    },
+    "status": "success"
+   },
+   {
+    "tool": "get_purchase_frequency",
+    "args": {
+     "product_ids": [
+      "cj-40164952",
+      "cj-40090875",
+      "cj-40237455"
+     ]
+    },
+    "status": "success"
+   },
+   {
+    "tool": "find_substitutes",
+    "args": {
+     "product_id": "cj-40164952"
+    },
+    "status": "success"
+   },
+   {
+    "tool": "find_substitutes",
+    "args": {
+     "product_id": "cj-40164952"
+    },
+    "status": "success"
+   },
+   {
+    "tool": "prepare_shopping_list",
+    "args": {
+     "items": [
+      {
+       "originalId": "cj-40164952",
+       "quantity": 1,
+       "decision": "KEEP",
+       "reason": "구매 주기 도래"
+      },
+      {
+       "originalId": "cj-40090875",
+       "quantity": 2,
+       "decision": "KEEP",
+       "reason": "구매 주기 도래"
+      },
+      {
+       "originalId": "cj-40237455",
+       "quantity": 3,
+       "decision": "KEEP",
+       "reason": "구매 주기 도래"
+      },
+      {
+       "originalId": "cj-40229248",
+       "quantity": 1,
+       "decision": "CONFIRM",
+       "reason": "가격 상승으로 선택 확인"
+      }
+     ]
+    },
+    "status": "success"
+   }
+  ],
+  "usage": {
+   "input": 19068,
+   "output": 702,
+   "modelCalls": 6
+  },
+  "items": [
+   {
+    "productId": "cj-40164952",
+    "name": "CJ 가쓰오우동 933.2g(4인분)",
+    "price": 8969,
+    "quantity": 1,
+    "decision": "KEEP",
+    "buyNow": true,
+    "reason": "구매 주기 도래",
+    "alternativeId": null,
+    "alternativeName": null,
+    "alternativePrice": null,
+    "lineTotal": 8969,
+    "saving": null,
+    "holdReason": null
+   },
+   {
+    "productId": "cj-40090875",
+    "name": "햇반컵반 스팸마요덮밥 219g",
+    "price": 3984,
+    "quantity": 2,
+    "decision": "KEEP",
+    "buyNow": true,
+    "reason": "구매 주기 도래",
+    "alternativeId": null,
+    "alternativeName": null,
+    "alternativePrice": null,
+    "lineTotal": 7968,
+    "saving": null,
+    "holdReason": null
+   },
+   {
+    "productId": "cj-40237455",
+    "name": "비비고 윤주모 셰프 황태국 200g",
+    "price": 7984,
+    "quantity": 3,
+    "decision": "KEEP",
+    "buyNow": true,
+    "reason": "구매 주기 도래",
+    "alternativeId": null,
+    "alternativeName": null,
+    "alternativePrice": null,
+    "lineTotal": 23952,
+    "saving": null,
+    "holdReason": null
+   },
+   {
+    "productId": "cj-40229248",
+    "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+    "price": 14040,
+    "quantity": 1,
+    "decision": "CONFIRM",
+    "buyNow": true,
+    "reason": "가격 상승으로 선택 확인",
+    "alternativeId": null,
+    "alternativeName": null,
+    "alternativePrice": null,
+    "lineTotal": 14040,
+    "saving": null,
+    "holdReason": null
+   }
+  ],
+  "issues": [],
+  "actionId": "act-97a4c78810f0",
+  "agentRan": true,
+  "error": null,
+  "dryRun": false,
+  "model": "gpt-6.1-terra",
+  "latencyMs": 35787,
+  "traceId": null
+ },
+ "actionHistory": [
+  "PENDING",
+  "APPROVED",
+  "EXECUTED"
+ ]
+}

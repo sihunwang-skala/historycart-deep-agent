@@ -1,0 +1,57 @@
+{
+ "user": "hyewon",
+ "group": "duplicate",
+ "scenario": "duplicate_new_id",
+ "run": 1,
+ "passed": true,
+ "expected": "suppressed without a model call",
+ "outcome": "NO_ACTION",
+ "status": "SUPPRESSED",
+ "record": {
+  "notify": "silent",
+  "novel": false,
+  "relevant": false,
+  "limitReached": false,
+  "executionId": "exe-98a14a830342",
+  "sessionId": "speak-hyewon-price-rise-1",
+  "event": {
+   "event_id": "hyewon-renamed",
+   "event_type": "price_increase",
+   "user_id": "hyewon",
+   "product_id": "cj-40229248",
+   "occurred_at": "2026-12-10T09:00:00+09:00",
+   "previous_value": 11232,
+   "current_value": 14040,
+   "source": "replay",
+   "event_version": 1
+  },
+  "at": "2026-12-22T09:48:47.200Z",
+  "previousState": {
+   "budget": null,
+   "household": null,
+   "rejectedSubstitutes": {}
+  },
+  "outcome": "NO_ACTION",
+  "status": "SUPPRESSED",
+  "summary": "같은 사건을 exe-25d8eae83d06에서 이미 처리했어요.",
+  "reason": "중복 사건이라 다시 처리하지 않았어요 (same state as the last handled event).",
+  "reasons": [],
+  "uncertainties": [],
+  "evidence": [],
+  "toolCalls": [],
+  "usage": {
+   "input": 0,
+   "output": 0,
+   "modelCalls": 0
+  },
+  "items": [],
+  "issues": [],
+  "actionId": null,
+  "agentRan": false,
+  "error": null,
+  "dryRun": true,
+  "model": "gpt-6.1-terra",
+  "latencyMs": 4,
+  "traceId": null
+ }
+}

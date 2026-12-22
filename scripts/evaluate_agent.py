@@ -189,7 +189,15 @@ def median(values):
     return values[len(values) // 2] if values else None
 
 
+def not_run(c):
+    """The model provider refused for lack of credit: the case was not exercised, so it is neither passed nor failed."""
+    return bool(c['record'] and 'no credits' in (c['record'].get('error') or ''))
+
+
 def report(cases, old, args, seconds):
+    skipped = [c for c in cases if not_run(c)]
+    cases = [c for c in cases if not not_run(c)]
+    old = old if any(x['ok'] for x in old) else []
     records = [c['record'] for c in cases if c['record'] and c['group'] != 'control']
     ran = [r for r in records if r['agentRan']]
     group = lambda g: [c for c in cases if c['group'] == g]
@@ -213,7 +221,8 @@ def report(cases, old, args, seconds):
         f'{len(args.users)} synthetic customers, {args.repeats} repeats of the main scenarios, {seconds / 60:.1f} minutes.', '',
         'Regenerate with `python -m scripts.evaluate_agent` (paid model calls). Every case is in `docs/evaluation/cases.jsonl`.', '',
         '## Summary', '', '| Measure | Result |', '|---|---|',
-        f'| All cases | {pct(sum(c["passed"] for c in cases), len(cases))} |',
+        f'| Not run (model API credit ran out) | {len(skipped)} |',
+        f'| All cases that ran | {pct(sum(c["passed"] for c in cases), len(cases))} |',
         f'| Meaningful events detected (no missed event) | {pct(len(said), len(detect))} |',
         f'| Silent when it should be (no false alert) | {pct(sum(c["passed"] for c in silent), len(silent))} |',
         f'| False alerts / missed events | {len(wrong_speak)} / {len(detect) - len(said)} |',
@@ -245,6 +254,8 @@ def report(cases, old, args, seconds):
         lines += [f'| Prepared a result | {sum(x["ok"] for x in old)}/{len(old)} | {sum(bool(r["items"]) for r in mine)}/{len(mine)} |',
                   f'| Latency median | {median([x["ms"] for x in old]) / 1000:.1f}s | {median([r["latencyMs"] for r in mine]) / 1000:.1f}s |', '',
                   'The former path is a fixed two-step plan for one product; the Deep Agent chooses what to read. Faster there, broader here.']
+    if skipped:
+        lines += ['', '## Not run', ''] + [f'- {c["user"]} / {c["scenario"]} run {c["run"]}: the model API had no credit left' for c in skipped]
     lines += ['', '## What this does and does not show', '',
               'Synthetic customers and replayed events; expected behaviour is defined by the rules above, not by real users. '
               'It shows behaviour and stability of this version, not a benefit measured with customers.', '']
@@ -267,7 +278,7 @@ async def main():
     (out / 'former-orchestrator.json').write_text(json.dumps(old, indent=1) + '\n', 'utf8')
     for name in ('price_rise', 'duplicate_new_id', 'bought_recently_rise', 'reject_then_approve_again', 'budget_change',
                  'approve_then_approve_again', 'price_reverted', 'brand_exclusion'):
-        found = next((c for c in cases if c['scenario'] == name), None)
+        found = next((c for c in cases if c['scenario'] == name and c['passed']), None)
         if found:
             (records / f'{name}.json').write_text(json.dumps(found, ensure_ascii=False, indent=1) + '\n', 'utf8')
     report(cases, old, args, time.time() - started)

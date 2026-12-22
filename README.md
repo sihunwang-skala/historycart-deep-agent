@@ -135,3 +135,7 @@ Method and results: [docs/EVALUATION.md](docs/EVALUATION.md). Records from real 
 ## Roadmap
 
 Live price feed for the ledger, a scheduled briefing, real accounts, order hand-off after approval.
+
+## Submission files
+
+`submission/description.pdf` (10 pages, Korean) and `submission/demo.mp4`, rebuilt with `python -m scripts.make_submission` from the screenshots in `docs/screens/`.

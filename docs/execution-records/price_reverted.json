@@ -1,0 +1,57 @@
+{
+ "user": "hyewon",
+ "group": "control",
+ "scenario": "price_reverted",
+ "run": 1,
+ "passed": true,
+ "expected": "older proposal withdrawn",
+ "outcome": "NO_ACTION",
+ "status": "CORRECTED",
+ "record": {
+  "notify": "now",
+  "novel": true,
+  "relevant": true,
+  "limitReached": false,
+  "executionId": "exe-eb30dd5f826c",
+  "sessionId": "speak-hyewon-price-rise-2",
+  "event": {
+   "event_id": "hyewon-back",
+   "event_type": "price_decrease",
+   "user_id": "hyewon",
+   "product_id": "cj-40229248",
+   "occurred_at": "2026-12-10T09:00:00+09:00",
+   "previous_value": 14040,
+   "current_value": 11232,
+   "source": "replay",
+   "event_version": 1
+  },
+  "at": "2026-12-22T09:49:11.083Z",
+  "previousState": {
+   "budget": null,
+   "household": null,
+   "rejectedSubstitutes": {}
+  },
+  "outcome": "NO_ACTION",
+  "status": "CORRECTED",
+  "summary": "정정: 비비고 꽉찬 왕만두 고기 1.05kg 값이 다시 내려 이전 제안을 거둬들였어요.",
+  "reason": "정정: 비비고 꽉찬 왕만두 고기 1.05kg 값이 다시 내려 이전 제안을 거둬들였어요.",
+  "reasons": [],
+  "uncertainties": [],
+  "evidence": [],
+  "toolCalls": [],
+  "usage": {
+   "input": 0,
+   "output": 0,
+   "modelCalls": 0
+  },
+  "items": [],
+  "issues": [],
+  "actionId": null,
+  "agentRan": false,
+  "error": null,
+  "dryRun": true,
+  "model": "gpt-6.1-terra",
+  "latencyMs": 7,
+  "traceId": null
+ }
+}

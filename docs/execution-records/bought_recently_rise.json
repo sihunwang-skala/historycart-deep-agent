@@ -1,0 +1,57 @@
+{
+ "user": "hyewon",
+ "group": "silent",
+ "scenario": "bought_recently_rise",
+ "run": 1,
+ "passed": true,
+ "expected": "silent, no model call",
+ "outcome": "WAIT",
+ "status": "NO_ACTION",
+ "record": {
+  "notify": "silent",
+  "novel": true,
+  "relevant": false,
+  "limitReached": false,
+  "executionId": "exe-0aec161e3781",
+  "sessionId": "silent-hyewon-bought-recently-rise",
+  "event": {
+   "event_id": "hyewon-recent-rise",
+   "event_type": "price_increase",
+   "user_id": "hyewon",
+   "product_id": "cj-40134658",
+   "occurred_at": "2026-12-10T09:00:00+09:00",
+   "previous_value": 1740,
+   "current_value": 2180,
+   "source": "replay",
+   "event_version": 1
+  },
+  "at": "2026-12-22T09:48:10.524Z",
+  "previousState": {
+   "budget": null,
+   "household": null,
+   "rejectedSubstitutes": {}
+  },
+  "outcome": "WAIT",
+  "status": "NO_ACTION",
+  "summary": "6일 전에 사셨어요. 보통 14일마다 사셔서 아직 필요 없어요.",
+  "reason": "6일 전에 사셨어요. 보통 14일마다 사셔서 아직 필요 없어요.",
+  "reasons": [],
+  "uncertainties": [],
+  "evidence": [],
+  "toolCalls": [],
+  "usage": {
+   "input": 0,
+   "output": 0,
+   "modelCalls": 0
+  },
+  "items": [],
+  "issues": [],
+  "actionId": null,
+  "agentRan": false,
+  "error": null,
+  "dryRun": true,
+  "model": "gpt-6.1-terra",
+  "latencyMs": 46,
+  "traceId": null
+ }
+}

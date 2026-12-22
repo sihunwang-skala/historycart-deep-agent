@@ -1,0 +1,32 @@
+[
+ {
+  "user": "hyewon",
+  "ok": false,
+  "ms": 4278,
+  "error": "\uc0c1\ud488 \uac00\uaca9 \uc6cc\ucee4 \uc2e4\ud328: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ {
+  "user": "mikyung",
+  "ok": false,
+  "ms": 3898,
+  "error": "\uc0c1\ud488 \uac00\uaca9 \uc6cc\ucee4 \uc2e4\ud328: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ {
+  "user": "sujin",
+  "ok": false,
+  "ms": 4108,
+  "error": "\uc0c1\ud488 \uac00\uaca9 \uc6cc\ucee4 \uc2e4\ud328: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ {
+  "user": "eunyoung",
+  "ok": false,
+  "ms": 4442,
+  "error": "\uc0c1\ud488 \uac00\uaca9 \uc6cc\ucee4 \uc2e4\ud328: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ {
+  "user": "seoyoung",
+  "ok": false,
+  "ms": 4204,
+  "error": "\uc0c1\ud488 \uac00\uaca9 \uc6cc\ucee4 \uc2e4\ud328: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ }
+]
