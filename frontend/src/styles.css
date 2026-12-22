@@ -1681,3 +1681,6 @@ details.shop-group.later[open] > summary { margin-bottom: 4px; }
 .agent-page li small { display: block; color: var(--sub); }
 .agent-page input[type=number] { width: 52px; margin-left: 8px; }
 .agent-page pre { max-height: 240px; overflow: auto; background: #fafafa; font-size: 11px; white-space: pre-wrap; }
+.agent-token { display: flex; gap: 6px; align-items: baseline; margin: 0 0 10px; font-size: 13px; color: var(--sub); }
+.agent-token b { color: var(--brand); font-size: 15px; }
+.agent-token span { margin-left: auto; font-size: 12px; }

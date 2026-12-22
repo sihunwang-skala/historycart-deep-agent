@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { getJson, postJson, won, sessionId } from './api.js';
 
 const userId = new URLSearchParams(location.search).get('user') ?? 'hyewon';
-const STATUS = { ANALYZING: '분석 중', AWAITING_APPROVAL: '승인 대기', RECOMMENDED: '추천 준비됨', NO_ACTION: '개입 안 함', SUPPRESSED: '중복이라 조용히', FAILED: '실패', CORRECTED: '정정' };
+const STATUS = { ANALYZING: '분석 중', AWAITING_APPROVAL: '승인 대기', RECOMMENDED: '추천 준비됨', NO_ACTION: '개입 안 함', SUPPRESSED: '중복', FAILED: '실패', CORRECTED: '정정' };
 const NOTIFY = { now: '지금 알림', digest: '묶음 브리핑', silent: '조용히 기록' };
 const ACTION = { PENDING: '승인 대기', EDITED: '승인 대기 (수정함)', APPROVED: '승인됨', REJECTED: '거절함', CANCELLED: '취소됨', EXECUTED: '완료', FAILED: '실행 안 함' };
 const EVENT = { price_increase: '가격 상승', price_decrease: '가격 하락', purchase_cycle_due: '살 때가 됨', seasonal_opportunity: '제철', availability_change: '품절', preference_update: '취향 변경', budget_change: '예산 변경', recommendation_resolved: '이미 해결', briefing: '묶음 브리핑' };
@@ -97,7 +97,7 @@ export default function Agent() {
   useEffect(() => { load(); }, []);
 
   async function send(label, url, body) {
-    setBusy(label); setError('');
+    setBusy(label); setError(''); setSeen('');
     try {
       const res = await postJson(url, { sessionId, userId, ...body });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? 'Request failed');
@@ -138,6 +138,7 @@ export default function Agent() {
         <div><h1>장보기 지킴이</h1><small>{data.name ?? userId}님 · <a href={`/?user=${userId}`}>대화로 돌아가기</a></small></div>
         <button disabled={!!busy} onClick={() => check({})}>지금 확인</button>
       </header>
+      <p className="agent-token">AI 토큰 <b>{data.executions.reduce((n, r) => n + (r.usage?.input ?? 0) + (r.usage?.output ?? 0), 0).toLocaleString()}</b>개 사용 <span>{data.status.ready ? `${data.status.model}${data.status.tracing ? " · 실행 기록 남김" : ""}` : "모델 키 없음"}</span></p>
       <section className="agent-hero">
         <b>{open.length ? `확인할 장바구니가 ${open.length}건 있어요` : '지금은 챙길 것이 없어요'}</b>
         <p>살 이유가 생기면 장바구니를 준비해 둘게요.</p>
@@ -164,7 +165,7 @@ export default function Agent() {
           <button disabled={!!busy} onClick={brief}>묶음 브리핑 만들기</button>
           <button disabled={!!busy} onClick={() => send('reset', '/api/agent/reset', {})}>데모 초기화</button>
         </div>
-        <small>{data.status.model}{data.status.ready ? '' : ' · 모델 키 없음'} · LangSmith {data.status.tracing ? '켜짐' : '꺼짐'}</small>
+
       </details>
     </main>
   );

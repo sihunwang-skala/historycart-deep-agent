@@ -1,10 +1,16 @@
-# Three-minute demo
+# Demo
 
-| Time | Screen | Say |
+`submission/demo.mp4` has no sound. Record the voice over it with `docs/NARRATION.md`.
+
+To run the same scenes by hand, open `/agent` and use the scenario buttons under the demo tools:
+
+| Order | Button | What it shows |
 |---|---|---|
-| 0:00–0:25 | chat home | who it is for and what effort it removes |
-| 0:25–1:10 | /agent: 변화 확인 → 값이 오른 상태로 확인 | silence, then detection of a price rise |
-| 1:10–1:45 | 근거와 실행 단계 | the tools the Deep Agent called |
-| 1:45–2:20 | replay the same event; recently bought product | silence with reasons |
-| 2:20–2:45 | 거절 | the proposal can never run |
-| 2:45–3:00 | 승인 and result | final list; trace if LangSmith is on |
+| 1 | 지금 확인 | nothing changed, so nothing is raised |
+| 2 | 자주 사는 상품 값이 25% 오름 | the agent prepares a list and waits for approval |
+| 3 | 어떻게 확인했는지 | the tools the Deep Agent called |
+| 4 | 방금 산 상품 값이 오름 | silence with a reason |
+| 5 | 거절 | the proposal can never run |
+| 6 | 같은 사건이 다시 도착 | suppressed as a duplicate |
+| 7 | 데모 초기화, then 장보기 예산을 줄임 | the list changes with the budget |
+| 8 | 승인 | the list is saved once |

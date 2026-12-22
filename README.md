@@ -147,4 +147,4 @@ Live price feed for the ledger, briefing delivery outside the app, real accounts
 
 ## Submission files
 
-`submission/description.pdf` (10 pages, Korean) and `submission/demo.mp4`, rebuilt with `python -m scripts.make_submission` from the screenshots in `docs/screens/`.
+`submission/description.pdf` (10 pages, Korean) and `submission/demo.mp4` (silent; script in `docs/NARRATION.md`), rebuilt with `python -m scripts.make_submission` from the screenshots in `docs/screens/`.

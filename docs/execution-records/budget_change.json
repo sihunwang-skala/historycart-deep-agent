@@ -12,7 +12,7 @@
   "novel": true,
   "relevant": true,
   "limitReached": false,
-  "executionId": "exe-1aa3f4c8a072",
+  "executionId": "exe-f165300b2b65",
   "sessionId": "speak-hyewon-budget-change-1",
   "event": {
    "event_id": "hyewon-budget",
@@ -25,7 +25,7 @@
    "source": "replay",
    "event_version": 1
   },
-  "at": "2026-12-22T09:49:55.363Z",
+  "at": "2026-12-22T10:27:43.773Z",
   "previousState": {
    "budget": null,
    "household": null,
@@ -33,14 +33,14 @@
   },
   "outcome": "APPROVAL_REQUIRED",
   "status": "AWAITING_APPROVAL",
-  "summary": "구매 시기가 된 가쓰오우동 1개, 스팸마요덮밥 2개, 황태국 1개를 총 24,921원으로 준비했어요. 예산에 맞춰 황태국을 줄이고 왕만두는 이번에 보류했어요.",
-  "reason": "구매 시기가 된 가쓰오우동 1개, 스팸마요덮밥 2개, 황태국 1개를 총 24,921원으로 준비했어요. 예산에 맞춰 황태국을 줄이고 왕만두는 이번에 보류했어요.",
+  "summary": "변경된 예산에 맞춰 가쓰오우동 1개, 스팸마요덮밥 2개, 황태국 1개를 준비했어요. 왕만두는 이번에 보류했으며 총 24,921원으로, 아직 구매하지 않았어요.",
+  "reason": "변경된 예산에 맞춰 가쓰오우동 1개, 스팸마요덮밥 2개, 황태국 1개를 준비했어요. 왕만두는 이번에 보류했으며 총 24,921원으로, 아직 구매하지 않았어요.",
   "reasons": [
-   "예산은 30,000원이며 5,079원이 남아요.",
-   "가쓰오우동 가격이 올랐지만 기존 제품을 유지했어요."
+   "황태국 수량을 줄이고 왕만두를 보류해 30,000원 예산에 맞췄어요.",
+   "가쓰오우동 가격이 이전 구매 때보다 올랐어요."
   ],
   "uncertainties": [
-   "준비된 목록은 아직 승인되지 않았으며 주문하지 않았어요."
+   "가쓰오우동의 대체 상품 조회 결과를 확인하지 못했어요."
   ],
   "evidence": [
    {
@@ -402,10 +402,6 @@
     }
    },
    {
-    "source": "previous_decisions",
-    "data": []
-   },
-   {
     "source": "budget",
     "data": {
      "lines": [
@@ -435,31 +431,16 @@
     "data": []
    },
    {
-    "source": "substitutes",
+    "source": "previous_decisions",
     "data": []
    },
    {
     "source": "substitutes",
-    "data": [
-     {
-      "productId": "cj-40163738",
-      "name": "크레잇 전문점 고기왕만두 1.4kg",
-      "brand": "크레잇",
-      "price": 11424,
-      "unitPrice": 8.16,
-      "estimatedSavingPerPurchase": 2664,
-      "score": 0.268
-     },
-     {
-      "productId": "cj-40188196",
-      "name": "크레잇 전문점 고기왕만두 1.4kg",
-      "brand": "크레잇",
-      "price": 11424,
-      "unitPrice": 8.16,
-      "estimatedSavingPerPurchase": 2664,
-      "score": 0.268
-     }
-    ]
+    "data": []
+   },
+   {
+    "source": "previous_decisions",
+    "data": []
    },
    {
     "source": "substitutes",
@@ -468,31 +449,6 @@
    {
     "source": "substitutes",
     "data": []
-   },
-   {
-    "source": "budget",
-    "data": {
-     "lines": [
-      {
-       "productId": "cj-40090875",
-       "quantity": 1,
-       "lineWon": 3984
-      },
-      {
-       "productId": "cj-40237455",
-       "quantity": 1,
-       "lineWon": 7984
-      },
-      {
-       "productId": "cj-40229248",
-       "quantity": 1,
-       "lineWon": 11232
-      }
-     ],
-     "totalWon": 23200,
-     "budgetWon": 30000.0,
-     "remainingWon": 6800.0
-    }
    },
    {
     "source": "draft",
@@ -505,7 +461,7 @@
        "quantity": 1,
        "decision": "KEEP",
        "buyNow": true,
-       "reason": "구매 시기 도래, 기존 제품 유지",
+       "reason": "구매 시기 도래",
        "alternativeId": null,
        "alternativeName": null,
        "alternativePrice": null,
@@ -573,17 +529,12 @@
     "status": "success"
    },
    {
-    "tool": "get_user_preferences",
-    "args": {},
-    "status": "success"
-   },
-   {
     "tool": "retrieve_event_context",
     "args": {},
     "status": "success"
    },
    {
-    "tool": "retrieve_previous_decisions",
+    "tool": "get_user_preferences",
     "args": {},
     "status": "success"
    },
@@ -616,23 +567,26 @@
     "status": "success"
    },
    {
-    "tool": "find_substitutes",
-    "args": {
-     "product_id": "cj-40090875"
-    },
+    "tool": "retrieve_previous_decisions",
+    "args": {},
     "status": "success"
    },
    {
     "tool": "find_substitutes",
     "args": {
-     "product_id": "cj-40237455"
+     "product_id": "cj-40164952"
     },
+    "status": "success"
+   },
+   {
+    "tool": "retrieve_previous_decisions",
+    "args": {},
     "status": "success"
    },
    {
     "tool": "find_substitutes",
     "args": {
-     "product_id": "cj-40229248"
+     "product_id": "cj-40164952"
     },
     "status": "success"
    },
@@ -644,27 +598,6 @@
     "status": "success"
    },
    {
-    "tool": "calculate_budget",
-    "args": {
-     "items": [
-      {
-       "productId": "cj-40090875",
-       "quantity": 1
-      },
-      {
-       "productId": "cj-40237455",
-       "quantity": 1
-      },
-      {
-       "productId": "cj-40229248",
-       "quantity": 1
-      }
-     ],
-     "budget_won": 30000
-    },
-    "status": "success"
-   },
-   {
     "tool": "prepare_shopping_list",
     "args": {
      "items": [
@@ -672,7 +605,7 @@
        "originalId": "cj-40164952",
        "decision": "KEEP",
        "quantity": 1,
-       "reason": "구매 시기 도래, 기존 제품 유지"
+       "reason": "구매 시기 도래"
       },
       {
        "originalId": "cj-40090875",
@@ -690,7 +623,7 @@
        "originalId": "cj-40229248",
        "decision": "NO_ACTION",
        "quantity": 1,
-       "reason": "예산에 맞춰 이번에는 제외"
+       "reason": "예산 초과로 이번에 제외"
       }
      ]
     },
@@ -698,9 +631,9 @@
    }
   ],
   "usage": {
-   "input": 23417,
-   "output": 658,
-   "modelCalls": 6
+   "input": 26557,
+   "output": 638,
+   "modelCalls": 7
   },
   "items": [
    {
@@ -710,7 +643,7 @@
     "quantity": 1,
     "decision": "KEEP",
     "buyNow": true,
-    "reason": "구매 시기 도래, 기존 제품 유지",
+    "reason": "구매 시기 도래",
     "alternativeId": null,
     "alternativeName": null,
     "alternativePrice": null,
@@ -765,13 +698,13 @@
    }
   ],
   "issues": [],
-  "actionId": "act-14fedf3279ce",
+  "actionId": "act-b728abb43699",
   "agentRan": true,
   "error": null,
   "dryRun": false,
   "model": "gpt-6.1-terra",
-  "latencyMs": 21319,
-  "traceId": null
+  "latencyMs": 24300,
+  "traceId": "abb68c97-a91c-42f7-96b0-9b0182f71d20"
  },
  "untouchedBeforeApproval": true
 }

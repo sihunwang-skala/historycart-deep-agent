@@ -12,7 +12,7 @@
   "novel": true,
   "relevant": false,
   "limitReached": false,
-  "executionId": "exe-0aec161e3781",
+  "executionId": "exe-31aa094638a0",
   "sessionId": "silent-hyewon-bought-recently-rise",
   "event": {
    "event_id": "hyewon-recent-rise",
@@ -25,7 +25,7 @@
    "source": "replay",
    "event_version": 1
   },
-  "at": "2026-12-22T09:48:10.524Z",
+  "at": "2026-12-22T10:26:11.860Z",
   "previousState": {
    "budget": null,
    "household": null,
@@ -51,7 +51,7 @@
   "error": null,
   "dryRun": true,
   "model": "gpt-6.1-terra",
-  "latencyMs": 46,
-  "traceId": null
+  "latencyMs": 13,
+  "traceId": "259644fe-bee2-40b0-a798-0d22983c009b"
  }
 }
