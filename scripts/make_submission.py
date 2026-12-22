@@ -80,24 +80,21 @@ def pages():
 
 SCENES = [
     ('chat.jpg', '장보기, 매번 처음부터 하지 않도록', '장 볼 때마다 뭘 사야 할지 다시 떠올리시나요? 히스토리카트가 구매 이력을 기억하고 다음 장보기를 먼저 준비합니다.'),
-    ('full_ideas.jpg', '66가지 장보기 기능', '기능은 66가지입니다. 장보기 챙기기, 상품 담고 빼기, 예산 안에서 장보기, 더 싼 상품 찾기, 지출 확인, 지난 기록 조회, 가족 식단과 영양 비교까지 말 한마디면 됩니다.'),
+    ('key_ideas.jpg', '66가지 장보기 기능', '기능은 66가지입니다. 장보기 챙기기와 절약, 가격 확인, 구매 기록, 가족 식단과 영양까지 말 한마디면 됩니다.'),
     ('full_run.jpg', '하나 실행해 보면', '이번 주 장보기를 부탁해 보면, 살 때가 된 상품을 골라 52,121원 목록을 만들고 예산 안인지 알려 줍니다.'),
     ('console_feat1.jpg', '챙기고 준비하기', '왼쪽부터 곧 떨어질 것을 알려 주고, 작년 이맘때 산 계절 상품을 챙기고, 손님 오는 주도 준비합니다.'),
     ('console_feat2.jpg', '생활에 맞추기', '장보기를 캘린더에 넣고, 영양 정보를 확인하고, 식비를 줄이는 방법도 골라 줍니다.'),
     ('console_feat3.jpg', '가격과 식단', '더 싼 상품을 찾아 주고, 입맛이 다른 가족의 식단을 맞추고, 값이 부담될 땐 다른 상품을 권합니다.'),
-    ('full_products.jpg', '전체 상품', '전체 상품은 2,467개입니다. 나에게 맞는 순서로 정렬되고, 언제 샀는지와 곧 떨어지는지가 함께 보입니다.'),
-    ('full_me.jpg', '내 계정', '내 정보에는 최근 30일 지출과 자주 산 상품이 있습니다. 꼭 사는 상품, 안 사는 브랜드처럼 내가 정한 기준도 모아 두고, 구매 기록에서 알게 된 점도 정리됩니다.'),
-    ('full_history.jpg', '구매 기록', '구매 기록은 거의 2년 치입니다. 장을 본 날이 519일, 상품 18종이고, 언제 무엇을 얼마에 샀는지 보입니다.'),
+    ('key_products.jpg', '전체 상품', '전체 상품은 2,467개입니다. 나에게 맞는 순서로 정렬되고, 언제 샀는지와 곧 떨어지는지가 함께 보입니다.'),
+    ('key_me.jpg', '사용자 정보 12가지 반영', '사용자 정보 12가지를 반영합니다. 가족 인원, 꼭 사는 상품, 안 사는 브랜드, 용량과 가격 취향, 드셔 본 평가까지 기억합니다.'),
+    ('key_history.jpg', '구매 기록', '2년 치 데이터를 활용해 지난 구매를 반영합니다. 장을 본 날이 519일이고, 날짜별로 언제 무엇을 얼마에 샀는지 확인할 수 있습니다.'),
     ('full_detail.jpg', '그래프로 보는 구매 패턴', '상품을 누르면 마지막 구매일과 평균 구매 주기가 나옵니다. 작년 이맘때 산 날, 달마다 산 횟수를 올해와 작년으로 비교한 그래프, 가격 변화도 나옵니다.'),
     ('silent.jpg', '평소엔 조용히', '평소에는 상품 18개를 지켜보기만 합니다. 달라진 게 없으면 말을 걸지 않고, 꼭 살 것과 작년에 산 것은 표시해 둡니다.'),
-    ('approval.jpg', '값이 오르면 대안까지', '왕만두가 11,232원에서 14,040원으로 오르면 먼저 알려 줍니다. 11,424원짜리 대체 상품을 찾아 바꿀지 묻고, 승인을 기다립니다.'),
+    ('approval.jpg', '값이 오르면 대안까지', '값이 오른 경우를 예로 들겠습니다. 왕만두가 11,232원에서 14,040원으로 오르면 먼저 알려 줍니다. 11,424원짜리 대체 상품을 찾아 바꿀지 묻고, 승인을 기다립니다.'),
     ('tools.jpg', '13개의 도구로 확인', '랭체인 딥 에이전트가 도구를 직접 골라, 구매 주기와 가격, 대체품을 차례로 확인한 기록입니다.'),
-    ('recent.jpg', '이미 샀다면 기다립니다', '스팸 값도 올랐지만 엿새 전에 사셨죠. 아직 필요 없으니 알리지 않습니다.'),
-    ('budget.jpg', '예산까지 맞춥니다', '예산을 6만 원에서 3만 원으로 줄이면, 수량을 줄이고 일부는 미뤄 다시 맞춥니다.'),
-    ('rejected.jpg', '결정은 사용자가', '거절하면 실행되지 않고, 그 대체품은 값이 더 오르기 전까지 다시 꺼내지 않습니다.'),
-    ('console_overview.jpg', '운영 콘솔', '운영 콘솔에서는 들어온 요청과 처리 상태를 봅니다.'),
-    ('console_lab.jpg', '상황을 바꿔 시험', '계절, 가격 전망, 품질 문제 같은 상황을 골라 판단을 시험합니다.'),
-    ('console_data.jpg', '데이터', '상품과 공공 가격 조사, 구매 이력 데이터를 바탕으로 합니다.'),
+    ('recent.jpg', '이미 샀다면 기다립니다', '알리지 않는 예시도 있습니다. 스팸은 값이 올랐지만 엿새 전에 사셨습니다. 아직 필요 없다고 판단해 알리지 않습니다.'),
+    ('budget.jpg', '예산까지 맞춥니다', '예산을 바꾸는 예시입니다. 6만 원에서 3만 원으로 줄이면, 수량을 줄이고 일부는 미뤄 다시 맞춥니다.'),
+    ('console_lab.jpg', '운영 콘솔', '운영 콘솔에서는 요청 처리 상태를 보고, 계절이나 가격 같은 상황을 바꿔 판단을 시험합니다.'),
     ('bench.jpg', '필요 없는 추천은 하지 않게', '가상 가구 시험에서 불필요한 추천은 0퍼센트였습니다.'),
     ('console_numbers.jpg', '한눈에 보는 히스토리카트', '135가지 상황 시험을 모두 통과했고, 승인 전에 실행된 일은 없었습니다.'),
     ('done.jpg', '고민은 덜고, 결정만 하세요', '고민은 덜고, 결정만 하세요. 히스토리카트.'),
@@ -106,7 +103,7 @@ SCENES = [
 
 # Extra seconds on screens that need time to be read or scrolled.
 HOLD: dict[str, float] = {}
-KEYWORDS = {'console_feat1.jpg': '떨어질 것 · 계절 상품 · 손님 준비 (예시 답)', 'console_feat2.jpg': '캘린더 · 영양 정보 · 식비 줄이기 (예시 답)', 'console_feat3.jpg': '더 싼 상품 · 가족 식단 · 오른 값 대안 (예시 답)', 'chat.jpg': '구매 이력으로 먼저 준비', 'full_ideas.jpg': '66가지 기능', 'full_run.jpg': '이번 주 장보기 챙기기', 'full_products.jpg': '상품 2,467개', 'full_me.jpg': '내 정보와 내가 정한 기준', 'full_history.jpg': '구매 기록', 'full_detail.jpg': '작년 비교 그래프', 'silent.jpg': '지켜보는 상품', 'approval.jpg': '11,232원 → 14,040원 · 대안 11,424원', 'tools.jpg': '딥 에이전트 도구 호출', 'recent.jpg': '6일 전 구매 → 알리지 않음', 'budget.jpg': '6만 원 → 3만 원', 'rejected.jpg': '거절 · 중복 알림 없음', 'console_overview.jpg': '요청과 처리 상태', 'console_lab.jpg': '상황별 판단 시험', 'console_data.jpg': '가격 조사 27만여 건', 'bench.jpg': '불필요 추천 0% · 정밀도 65.6%', 'console_numbers.jpg': '135/135 통과', 'done.jpg': '결정은 사용자가'}
+KEYWORDS = {'console_feat1.jpg': '떨어질 것 · 계절 상품 · 손님 준비 (예시 답)', 'console_feat2.jpg': '캘린더 · 영양 정보 · 식비 줄이기 (예시 답)', 'console_feat3.jpg': '더 싼 상품 · 가족 식단 · 오른 값 대안 (예시 답)', 'chat.jpg': '구매 이력으로 먼저 준비', 'key_ideas.jpg': '66가지 기능', 'full_run.jpg': '이번 주 장보기 챙기기', 'key_products.jpg': '상품 2,467개', 'key_me.jpg': '내 정보와 내가 정한 기준', 'key_history.jpg': '구매 기록', 'full_detail.jpg': '작년 비교 그래프', 'silent.jpg': '지켜보는 상품', 'approval.jpg': '11,232원 → 14,040원 · 대안 11,424원', 'tools.jpg': '딥 에이전트 도구 호출', 'recent.jpg': '6일 전 구매 → 알리지 않음', 'budget.jpg': '6만 원 → 3만 원', 'rejected.jpg': '거절 · 중복 알림 없음', 'console_overview.jpg': '요청과 처리 상태', 'console_lab.jpg': '상황별 판단 시험', 'console_data.jpg': '가격 조사 27만여 건', 'bench.jpg': '불필요 추천 0% · 정밀도 65.6%', 'console_numbers.jpg': '135/135 통과', 'done.jpg': '결정은 사용자가'}
 
 
 def chrome(args):
@@ -151,6 +148,12 @@ def video(tmp):
         if os.environ.get('SCENE_SECONDS'):  # lengths measured from a recorded voice-over
             length = json.loads(Path(os.environ['SCENE_SECONDS']).read_text())[n]
         move = f"[1]crop=560:'min(ih,650)':0:'(ih-oh)*clip((t-1.5)/{max(length - 3, 1):.2f},0,1)'[m];[0][m]overlay=360:5" if phone else '[0]null'
+        tall = phone and int(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=height', '-of', 'csv=p=0', str(view)], capture_output=True, text=True, check=True).stdout.strip().rstrip(',')) > 2500
+        if tall:  # too long to scroll through: stop at a few places, drift slowly, then move on
+            stops = 4 if shot in ('key_ideas.jpg', 'key_products.jpg') else 3
+            each = length / stops
+            k = f'min(floor(t/{each:.3f}),{stops - 1})'
+            move = f"[1]crop=560:650:0:'{k}*(ih-oh-240)/{stops - 1}+240*clip((t-{k}*{each:.3f}-1.2)/{each - 1.4:.3f},0,1)'[m];[0][m]overlay=360:5"
         inputs = ['-loop', '1', '-framerate', '30', '-i', str(png)] + (['-loop', '1', '-framerate', '30', '-i', str(view)] if phone else [])
         subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', move, '-t', f'{length:.2f}', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(clip)], check=True)
         script.append(f'| {int(clock // 60)}:{int(clock % 60):02d} | {title} | {text} |')
