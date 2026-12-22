@@ -4,7 +4,15 @@ Submission for the **2026 LangChain Personal Agent Hackathon**, built on **LangC
 
 > Theme: *can the agent recognize what needs doing without being asked, and prepare the next useful step?*
 
-**Demo video:** ▶ [한국어 (2:59)](submission/demo.mp4) · [English (2:19)](submission/demo_en.mp4)
+**Demo video**
+
+**한국어 (2:59)**
+
+https://github.com/user-attachments/assets/2f4f6072-3ce7-4827-8795-9a448a7a1687
+
+**English (2:19)**
+
+https://github.com/user-attachments/assets/a3df52a7-2a72-4f1c-8e54-ad02a837dcca
 
 **Also see:** [HistoryCart without LangChain](https://github.com/sihunwang-skala/grocery-agent-py), our own orchestrator ([try it online](https://historycart-agent.onrender.com/))
 
