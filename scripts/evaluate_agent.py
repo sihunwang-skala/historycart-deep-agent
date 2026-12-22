@@ -121,7 +121,7 @@ async def customer(user, repeats):
         if setup:
             setup(session)
         r = await pipeline.handle(session, event)
-        cases.append(case(user, 'silent', name, 1, not spoke(r) and not r['agentRan'] and not r['actionId'], 'silent, no model call', r))
+        cases.append(case(user, 'silent', name, 1, r['status'] != 'FAILED' and not spoke(r) and not r['agentRan'] and not r['actionId'], 'silent, no model call', r))
     # the ledger: a first look and an unchanged second look
     session = f'ledger-{user}'
     for name, expected in (('ledger_baseline', 'baseline says nothing'), ('ledger_unchanged', 'nothing new, nothing said')):

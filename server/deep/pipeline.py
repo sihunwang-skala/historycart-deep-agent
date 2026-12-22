@@ -6,11 +6,13 @@ import asyncio
 import json
 import os
 import re
+import sqlite3
 import time
 import uuid
 from contextlib import asynccontextmanager
 from typing import Any, TypedDict
 
+import aiosqlite
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
@@ -48,7 +50,17 @@ class State(TypedDict, total=False):
 @asynccontextmanager
 async def checkpoints():
     memory.data_dir().mkdir(parents=True, exist_ok=True)
-    async with AsyncSqliteSaver.from_conn_string(str(memory.data_dir() / 'checkpoints.sqlite')) as saver:
+    # Several customers write to one file: wait for the lock instead of failing, also while the file is first set up.
+    async with aiosqlite.connect(str(memory.data_dir() / 'checkpoints.sqlite'), timeout=30) as connection:
+        saver = AsyncSqliteSaver(connection)
+        for attempt in range(50):
+            try:
+                await saver.setup()
+                break
+            except sqlite3.OperationalError:
+                if attempt == 49:
+                    raise
+                await asyncio.sleep(0.1)
         yield saver
 
 

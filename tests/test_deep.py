@@ -298,3 +298,11 @@ def test_weekly_and_essential_products_are_watched_more_closely():
     assert events.min_change({'expectedIntervalDays': 7}) == events.min_change() / 2
     assert events.min_change({'expectedIntervalDays': 21}) == events.min_change()
     assert events.min_change({'expectedIntervalDays': 21}, essential=True) == events.min_change() / 2
+
+
+def test_many_events_at_once_do_not_lock_the_store():
+    event = {**rise(), 'previous_value': 100, 'current_value': 103}
+
+    async def many():
+        return await asyncio.gather(*(pipeline.handle(f'parallel-session-{n}', {**event, 'event_id': f'p{n}'}) for n in range(40)))
+    assert [r['status'] for r in run(many()) if r['status'] == 'FAILED'] == []
