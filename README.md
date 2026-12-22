@@ -4,6 +4,8 @@ Submission for the **2026 LangChain Personal Agent Hackathon**, built on **LangC
 
 > Theme: *can the agent recognize what needs doing without being asked, and prepare the next useful step?*
 
+**Demo video:** [한국어](submission/demo.mp4) · [English](submission/demo_en.mp4)
+
 **Three rules**
 
 1. **Change, not noise.** The agent speaks up only when something new matters to this customer.
@@ -155,4 +157,4 @@ Live price feed for the ledger, briefing delivery outside the app, real accounts
 
 ## Submission files
 
-`submission/description.pdf` (10 pages, Korean) and `submission/demo.mp4` (under 3 minutes, synthesized Korean voice-over, Korean subtitle track; script in `docs/NARRATION.md`). Voice: [elevenlabs.io](https://elevenlabs.io). `python -m scripts.make_submission` rebuilds the PDF and a silent version of the video from the screenshots in `docs/screens/`.
+`submission/description.pdf` (10 pages, Korean) and `submission/demo.mp4` (under 3 minutes, synthesized Korean voice-over, Korean subtitle track; script in `docs/NARRATION.md`), plus the English version `submission/demo_en.mp4` (English voice-over, titles and subtitles; script in `docs/NARRATION.en.md`, rebuilt with `python -m scripts.make_video_en`). Voice: [elevenlabs.io](https://elevenlabs.io). `python -m scripts.make_submission` rebuilds the PDF and a silent version of the video from the screenshots in `docs/screens/`.
