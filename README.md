@@ -46,6 +46,14 @@ More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 Understands the event or request, decides which records to read, calls the tools, compares alternatives, composes the proposed list (`prepare_shopping_list`) and explains it. Planning (`write_todos`) is available. Deep Agents' file, shell and sub-agent tools are **not** given to this agent (enforced in code and tested). One agent; no sub-agents.
 
+## What you can ask
+
+66 ready-made requests in the chat (아이디어 tab), each with an example answer: shopping prep 12, list editing 6, saving 11, prices 5, purchase history 11, taste settings 9, market and food spending 4, family meals 4, ingredients and nutrition 4. The app also shows the full catalogue (2,467 products), a pattern screen per product (last purchase, cycle, this year against last year, price change) and up to 12 kinds of information the customer types in the chat.
+
+## Admin console
+
+At `/admin`, or 내 정보 → 관리자 콘솔: overview, execution traces, scenario lab, data and evaluation (registry, coverage, tool monitoring, benchmark) and users. The example execution traces shipped with it were recorded with the former orchestrator (see "Existing and new").
+
 ## LangChain tools
 
 `get_purchase_history`, `get_purchase_frequency`, `get_user_preferences`, `get_product_details`, `search_products`, `get_current_price`, `get_price_history`, `compare_unit_prices`, `find_substitutes`, `calculate_budget`, `prepare_shopping_list`, `retrieve_previous_decisions`, `retrieve_event_context`. Each wraps an existing business function, is bound to one user in code, and has no parameter that can name another user.
@@ -147,4 +155,4 @@ Live price feed for the ledger, briefing delivery outside the app, real accounts
 
 ## Submission files
 
-`submission/description.pdf` (10 pages, Korean) and `submission/demo.mp4` (the submitted copy has a synthesized Korean voice-over; script in `docs/NARRATION.md`). `python -m scripts.make_submission` rebuilds the PDF and a silent version of the video from the screenshots in `docs/screens/`.
+`submission/description.pdf` (10 pages, Korean) and `submission/demo.mp4` (under 3 minutes, synthesized Korean voice-over, Korean subtitle track; script in `docs/NARRATION.md`). Voice: [elevenlabs.io](https://elevenlabs.io). `python -m scripts.make_submission` rebuilds the PDF and a silent version of the video from the screenshots in `docs/screens/`.

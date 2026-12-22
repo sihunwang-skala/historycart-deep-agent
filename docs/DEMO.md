@@ -1,6 +1,6 @@
 # Demo
 
-`submission/demo.mp4` has no sound. Record the voice over it with `docs/NARRATION.md`.
+`submission/demo.mp4` has a synthesized Korean voice-over and a subtitle track. Its script, scene by scene, is in `docs/NARRATION.md`.
 
 To run the same scenes by hand, open `/agent` and use the scenario buttons under the demo tools:
 
