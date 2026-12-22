@@ -14,7 +14,7 @@
 
 **한국어 (2분 59초)**
 
-https://github.com/user-attachments/assets/499f6746-700a-4a5e-b777-a3f41b797d9f
+https://github.com/user-attachments/assets/c97ab9cb-567b-4d93-8105-9f1ec925787e
 
 ### 2. 오케스트레이션 상세: 안에서 어떻게 돌아가는지 (LangChain 없이 직접 만든 버전)
 
@@ -22,7 +22,7 @@ https://github.com/user-attachments/assets/499f6746-700a-4a5e-b777-a3f41b797d9f
 
 **한국어 (6분 23초)**
 
-https://github.com/user-attachments/assets/d892fd59-8a29-4868-9e48-5a9a46d5ef51
+https://github.com/user-attachments/assets/88a61ac5-a20e-44cd-85bd-ae2c08f53f66
 
 **함께 보기:** [LangChain 없이 만든 HistoryCart](https://github.com/sihunwang-skala/grocery-agent-py), 직접 만든 오케스트레이터 버전 ([바로 써 보기](https://historycart-agent.onrender.com/))
 
