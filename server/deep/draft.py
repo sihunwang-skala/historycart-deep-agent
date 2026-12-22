@@ -68,7 +68,7 @@ def build(session_id, user_id, lines, requested=False, budget=None, sold_out=())
     for item in items:
         # The model writes its reason before code fits the list; a product that is in the list must not say it was left out.
         if item['buyNow'] and re.search(r'제외|보류|뺐|빼고|담지 않', item.get('reason') or ''):
-            item['reason'] = item.get('purchaseReason') or '구매 시기가 된 상품'
+            item['reason'] = item['purchaseReason'] = '구매 시기가 된 상품'
     total = sum(i['lineTotal'] for i in items)
     return {'items': items, 'issues': [*issues, *checked['issues']], 'budget': budget, 'budgetNote': note, 'total': total,
             'saving': sum(i.get('saving') or 0 for i in items), 'overBudget': bool(budget and total > budget)}
