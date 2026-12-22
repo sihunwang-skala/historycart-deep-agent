@@ -227,7 +227,7 @@ def video(tmp):
             side = 'position:absolute;top:0;width:430px;height:676px;display:flex;flex-direction:column;justify-content:center;word-break:keep-all'
             words = (f'<div style="{side};left:20px;align-items:flex-end;text-align:right">'
                      '<strong style="font-size:52px;color:#b33a7a;letter-spacing:-1px">HistoryCart</strong>'
-                     '<em style="font-style:normal;font-size:20px;color:#666;margin-top:8px">장보기를 먼저 챙기는 AI</em></div>'
+                     '<em style="font-style:normal;font-size:20px;color:#666;margin-top:8px">장보기를 먼저 챙기는 AI Agent</em></div>'
                      f'<div style="{side};left:850px;width:400px;align-items:flex-start">'
                      f'<b style="font-size:36px;line-height:1.35">{topic.replace(", ", ",<br>")}</b></div>')
         html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div>{words}', 'utf8')
