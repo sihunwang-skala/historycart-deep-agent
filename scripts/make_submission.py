@@ -103,45 +103,15 @@ SCENES = [
 
 # Extra seconds on screens that need time to be read or scrolled.
 HOLD: dict[str, float] = {}
-# Beside the phone: what this screen is, then its key words.
-SIDE = {
-    'chat.jpg': ('장보기를 미리 준비', ['구매 이력 기억', '장바구니', '가격 알림']),
-    'scroll_ideas.jpg': ('장보기 기능 66가지', ['장보기·목록', '절약·가격', '구매 기록', '가족 식단·영양']),
-    'full_run.jpg': ('예산 안에서 장보기', ['예산 60,000원', '살 때 된 상품']),
-    'console_feat1.jpg': ('챙기고 준비하기', ['곧 떨어질 것', '계절 상품', '손님 준비']),
-    'console_feat2.jpg': ('생활에 맞추기', ['캘린더', '영양 정보', '식비 줄이기']),
-    'console_feat3.jpg': ('가격과 식단', ['더 싼 상품', '가족 식단', '오른 값 대안']),
-    'scroll_products.jpg': ('전체 상품', ['2,467개', '나에게 맞는 순서', '떨어질 때 표시']),
-    'key_me.jpg': ('사용자 정보 12가지', ['가족 인원', '꼭 사는 상품', '안 사는 브랜드', '용량·가격 취향']),
-    'scroll_history.jpg': ('약 2년의 구매 기록', ['언제', '무엇을', '얼마에']),
-    'full_detail.jpg': ('구매 패턴 그래프', ['구매 주기', '작년과 비교', '가격 변화']),
-    'silent.jpg': ('달라진 게 없으면 조용히', ['상품 18개 지켜보기', '꼭 사는 것 표시', '작년에 산 것 표시']),
-    'approval.jpg': ('값이 오르면 대안 제안', ['11,232원 → 14,040원', '대안 11,424원', '승인 후 반영']),
-    'recent.jpg': ('최근에 샀으면 알리지 않음', ['6일 전 구매', '알림 없음']),
-    'budget.jpg': ('바뀐 예산에 맞춤', ['6만 원 → 3만 원', '수량 조정', '일부 보류']),
-    'done.jpg': ('결정은 사용자가', ['승인', '수정', '거절']),
+# One plain topic under each screen.
+TOPICS = {
+    'chat.jpg': '장보기를 미리 준비', 'scroll_ideas.jpg': '장보기 기능 66가지', 'full_run.jpg': '예산 안에서 장보기',
+    'console_feat1.jpg': '챙기고 준비하기', 'console_feat2.jpg': '생활에 맞추기', 'console_feat3.jpg': '가격과 식단',
+    'scroll_products.jpg': '전체 상품', 'key_me.jpg': '사용자 정보 12가지', 'scroll_history.jpg': '약 2년의 구매 기록',
+    'full_detail.jpg': '구매 패턴 그래프', 'silent.jpg': '달라진 게 없으면 조용히', 'approval.jpg': '값이 오르면 대안 제안',
+    'recent.jpg': '최근에 샀으면 알리지 않음', 'budget.jpg': '바뀐 예산에 맞춤', 'web_lab.jpg': '운영 콘솔',
+    'web_bench.jpg': '성능 시험', 'console_numbers.jpg': '시험 결과', 'done.jpg': '결정은 사용자가',
 }
-
-
-def subtitles(clip, text, length, tmp, n):
-    """Burn the spoken words, one line at a time, into the strip under the screen."""
-    rows = [row for sentence in re.split(r'(?<=[.?])\s+', text) for row in textwrap.wrap(sentence, 46, break_long_words=False, break_on_hyphens=False)]
-    spoken, at = max(length - 1.0, 1), 0.0
-    inputs, graph, last = [], [], '0'
-    for i, row in enumerate(rows):
-        html, png = tmp / f'{n}-sub{i}.html', tmp / f'{n}-sub{i}.png'
-        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{STYLE}html,body{{width:1280px;height:720px;margin:0;overflow:hidden;background:#f8f8f6}}'
-                        f'div{{height:60px;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:600;color:#222;white-space:nowrap}}</style><div>{row}</div>', 'utf8')
-        chrome(['--window-size=1280,720', f'--screenshot={png}', html.as_uri()])
-        end = at + spoken * len(row) / sum(map(len, rows))
-        inputs += ['-i', str(png)]
-        graph.append(f"[{i + 1}]crop=1280:60:0:0[c{i}];[{last}][c{i}]overlay=0:660:enable='between(t,{at:.2f},{length if i == len(rows) - 1 else end - 0.01:.2f})'[o{i}]")
-        last, at = f'o{i}', end
-    out = tmp / f'{n}-subbed.mp4'
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(clip), *inputs, '-filter_complex', ';'.join(graph), '-map', f'[{last}]', '-r', '30',
-                    '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', str(out)], check=True)
-    out.replace(clip)
-
 
 
 def chrome(args):
@@ -246,15 +216,7 @@ def video(tmp):
                      f'<img src="{view.as_uri()}" style="display:block;width:100%;height:auto;max-height:600px;object-fit:cover;object-position:top"></div>')
         if shot in PHONE:
             shown = '<div style="width:346px;height:656px;border:8px solid #222;border-radius:38px;background:#fff"></div>'
-        sides = ''
-        if shot in SIDE:
-            head, words = SIDE[shot]
-            sides = (f'<div style="position:absolute;left:30px;width:400px;top:0;height:660px;display:flex;align-items:center;justify-content:flex-end;'
-                     f'text-align:right;font-size:34px;font-weight:800;color:#b33a7a;word-break:keep-all">{head}</div>'
-                     '<div style="position:absolute;left:850px;width:400px;top:0;height:660px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px">'
-                     + ''.join(f'<span style="font-size:24px;color:#333;background:#fff;border:2px solid #ecd3e0;border-radius:30px;padding:10px 22px">{w}</span>' for w in words)
-                     + '</div>')
-        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div>{sides}', 'utf8')
+        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style><div class="s">{shown}</div><div class="t"><b>{TOPICS.get(shot, title)}</b></div>', 'utf8')
         chrome(['--window-size=1280,720', f'--screenshot={png}', html.as_uri()])
         # The system voice is used only to measure how long the sentence takes to read.
         subprocess.run(['say', '-v', 'Yuna', '-r', '180', '-o', str(voice), text], check=True)
@@ -270,7 +232,6 @@ def video(tmp):
             frame_html = html.read_text('utf8')
             page_turns(['web_trace.jpg', 'web_users.jpg', 'web_data.jpg', 'web_lab.jpg'],
                        lambda page: frame_html.replace(view.as_uri(), page.as_uri()), clip, length, tmp)
-        subtitles(clip, text, length, tmp, n)
         script.append(f'| {int(clock // 60)}:{int(clock % 60):02d} | {title} | {text} |')
         clock += length
         parts.append(clip)
